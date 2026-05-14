@@ -1,0 +1,766 @@
+import {
+  difficulties,
+  flowRoutes,
+  hubTypes,
+  hubs,
+  jobCategories,
+  jobLocations,
+  jobs,
+  regionalDemand,
+  remoteTypes,
+  seniorities,
+  statuses,
+  timelinePeriods,
+  urgencies
+} from './data.js';
+import {
+  average,
+  clamp,
+  difficultyClass,
+  escapeHTML,
+  formatMoney,
+  formatNumber,
+  formatSalaryRange,
+  parseTrend,
+  statusColour,
+  toSearchText
+} from './map-utils.js';
+
+const salarySteps = [0, 50000, 75000, 100000, 125000, 150000];
+
+function optionList(values, selected, allLabel = 'All') {
+  return [`<option value="all">${allLabel}</option>`]
+    .concat(values.map(value => `<option value="${escapeHTML(value)}"${selected === value ? ' selected' : ''}>${escapeHTML(value)}</option>`))
+    .join('');
+}
+
+function getDefaultFilters() {
+  return {
+    search: '',
+    category: 'all',
+    seniority: 'all',
+    remoteType: 'all',
+    difficulty: 'all',
+    urgency: 'all',
+    status: 'all',
+    hubType: 'all',
+    salaryMin: 0
+  };
+}
+
+function adjustLocationForPeriod(location, periodId, matchingJobs) {
+  const period = timelinePeriods.find(item => item.id === periodId) || timelinePeriods[0];
+  const change = period.locationChanges[location.id] || {};
+  const roleBase = matchingJobs.length ? matchingJobs.reduce((sum, job) => sum + job.openRoles, 0) : location.openRoles;
+  const applicantBase = matchingJobs.length ? matchingJobs.reduce((sum, job) => sum + job.applicants, 0) : location.applicants;
+  const demandBase = matchingJobs.length ? average(matchingJobs.map(job => job.demandScore)) : location.demandScore;
+  const supplyBase = matchingJobs.length ? average(matchingJobs.map(job => job.supplyScore)) : location.supplyScore;
+  const topCategory = getTopCategory(matchingJobs) || location.topCategory;
+  const status = matchingJobs[0]?.status || location.status;
+  const urgency = matchingJobs.some(job => job.urgency === 'Critical') ? 'Critical' : matchingJobs[0]?.urgency || location.urgency;
+  const difficulty = matchingJobs.some(job => job.hiringDifficulty === 'Critical') ? 'Critical' : matchingJobs[0]?.hiringDifficulty || location.hiringDifficulty;
+
+  return {
+    ...location,
+    openRoles: Math.max(0, roleBase + (change.roleDelta || 0)),
+    applicants: Math.max(0, applicantBase + (change.applicantDelta || 0)),
+    demandScore: clamp(Math.round(demandBase + (change.demandDelta || 0)), 0, 100),
+    supplyScore: clamp(Math.round(supplyBase + (change.supplyDelta || 0)), 0, 100),
+    trend: change.trend || location.trend,
+    topCategory,
+    status,
+    urgency,
+    hiringDifficulty: difficulty,
+    matchingJobs
+  };
+}
+
+function getTopCategory(items) {
+  const counts = new Map();
+  items.forEach(item => counts.set(item.category, (counts.get(item.category) || 0) + item.openRoles));
+  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+}
+
+function matchesFilters(job, filters) {
+  if (filters.category !== 'all' && job.category !== filters.category) return false;
+  if (filters.seniority !== 'all' && job.seniority !== filters.seniority) return false;
+  if (filters.remoteType !== 'all' && job.remoteType !== filters.remoteType) return false;
+  if (filters.difficulty !== 'all' && job.hiringDifficulty !== filters.difficulty) return false;
+  if (filters.urgency !== 'all' && job.urgency !== filters.urgency) return false;
+  if (filters.status !== 'all' && job.status !== filters.status) return false;
+  if (Number(filters.salaryMin) > 0 && job.salaryMax < Number(filters.salaryMin)) return false;
+  if (!filters.search) return true;
+  return toSearchText(job).includes(filters.search.toLowerCase());
+}
+
+function matchesSearch(item, filters) {
+  return !filters.search || toSearchText(item).includes(filters.search.toLowerCase());
+}
+
+function getVisibleData(filters, periodId) {
+  const visibleJobs = jobs.filter(job => matchesFilters(job, filters));
+  const visibleLocations = jobLocations
+    .map(location => {
+      const matchingJobs = visibleJobs.filter(job => job.locationId === location.id);
+      return matchingJobs.length ? adjustLocationForPeriod(location, periodId, matchingJobs) : null;
+    })
+    .filter(Boolean);
+  const visibleLocationIds = new Set(visibleLocations.map(location => location.id));
+  const visibleRoutes = flowRoutes.filter(route => {
+    if (filters.category !== 'all' && route.category !== filters.category) return false;
+    if (!matchesSearch(route, filters)) return false;
+    return visibleLocationIds.has(route.fromLocationId) || visibleLocationIds.has(route.toLocationId);
+  });
+  const visibleRisks = regionalDemand.filter(risk => {
+    if (filters.difficulty !== 'all' && risk.difficulty !== filters.difficulty) return false;
+    return matchesSearch(risk, filters) && visibleLocationIds.has(risk.locationId);
+  });
+  const visibleHubs = hubs.filter(hub => {
+    if (filters.hubType !== 'all' && hub.hubType !== filters.hubType) return false;
+    return matchesSearch(hub, filters) && (visibleLocationIds.has(hub.locationId) || hub.connectedCities.some(city => visibleLocations.some(location => location.city === city)));
+  });
+
+  return {
+    visibleJobs,
+    visibleLocations,
+    visibleRoutes,
+    visibleRisks,
+    visibleHubs,
+    period: timelinePeriods.find(item => item.id === periodId) || timelinePeriods[0]
+  };
+}
+
+function getSummary(data) {
+  const roles = data.visibleLocations.reduce((sum, location) => sum + location.openRoles, 0);
+  const topDemand = [...data.visibleLocations].sort((a, b) => b.demandScore - a.demandScore)[0];
+  const hardestJob = [...data.visibleJobs].sort((a, b) => {
+    const difficultyRank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+    return (difficultyRank[b.hiringDifficulty] || 0) - (difficultyRank[a.hiringDifficulty] || 0) || b.demandScore - a.demandScore;
+  })[0];
+  const fastest = [...data.visibleLocations].sort((a, b) => parseTrend(b.trend) - parseTrend(a.trend))[0];
+  const openRoles = data.visibleJobs.reduce((sum, job) => sum + job.openRoles, 0);
+  const applicants = data.visibleJobs.reduce((sum, job) => sum + job.applicants, 0);
+
+  return {
+    totalOpenRoles: roles,
+    activeLocations: data.visibleLocations.length,
+    highestDemandCity: topDemand ? `${topDemand.city} ${topDemand.demandScore}` : 'None',
+    hardestRole: hardestJob ? hardestJob.title : 'None',
+    fastestMarket: fastest ? `${fastest.city} ${fastest.trend}` : 'None',
+    averageApplicantsPerRole: openRoles ? Math.round(applicants / openRoles) : 0
+  };
+}
+
+function selectedItemFromState(data, state) {
+  if (!state.selectedId || !state.selectedType) return null;
+  if (state.selectedType === 'location') return data.visibleLocations.find(item => item.id === state.selectedId) || jobLocations.find(item => item.id === state.selectedId) || null;
+  if (state.selectedType === 'route') return data.visibleRoutes.find(item => item.id === state.selectedId) || flowRoutes.find(item => item.id === state.selectedId) || null;
+  if (state.selectedType === 'hub') return data.visibleHubs.find(item => item.id === state.selectedId) || hubs.find(item => item.id === state.selectedId) || null;
+  if (state.selectedType === 'risk') return data.visibleRisks.find(item => item.id === state.selectedId) || regionalDemand.find(item => item.id === state.selectedId) || null;
+  return null;
+}
+
+export function createMapExperience(root, config) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = {
+    filters: getDefaultFilters(),
+    selectedType: null,
+    selectedId: null,
+    hoveredType: null,
+    hoveredId: null,
+    sortKey: 'openRoles',
+    sortDir: 'desc',
+    periodId: timelinePeriods[0].id,
+    paused: reduceMotion,
+    reduceMotion,
+    timelinePlaying: false
+  };
+  let currentData = null;
+  let cleanup = null;
+  let timelineTimer = null;
+
+  root.innerHTML = `
+    <div class="experience enhanced-experience" data-mode="${escapeHTML(config.modeId)}">
+      <div class="experience-topline">
+        <div>
+          <p class="eyebrow">${escapeHTML(config.eyebrow)}</p>
+          <h2>${escapeHTML(config.title)}</h2>
+          <p>${escapeHTML(config.description)}</p>
+        </div>
+        <div class="experience-actions" aria-label="Map actions">
+          <button type="button" class="pill-button" data-action="reset-camera">Reset camera</button>
+          <button type="button" class="pill-button" data-action="clear-selection">Clear selection</button>
+          <button type="button" class="pill-button" data-action="pause-motion" aria-pressed="${state.paused}">${state.paused ? 'Resume motion' : 'Pause motion'}</button>
+          <label class="toggle-control">
+            <input type="checkbox" data-action="reduce-motion"${state.reduceMotion ? ' checked' : ''}>
+            <span>Reduced motion</span>
+          </label>
+          <button type="button" class="pill-button" data-action="export-report">Export report</button>
+        </div>
+      </div>
+      <section class="summary-grid" aria-label="Filtered summary"></section>
+      <form class="filter-panel" aria-label="Job data filters">
+        <div class="field field-search">
+          <label for="${config.modeId}-search">Search</label>
+          <input id="${config.modeId}-search" type="search" data-filter="search" placeholder="City, country, role, company" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-category">Category</label>
+          <select id="${config.modeId}-category" data-filter="category">${optionList(jobCategories, state.filters.category, 'All categories')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-seniority">Seniority</label>
+          <select id="${config.modeId}-seniority" data-filter="seniority">${optionList(seniorities, state.filters.seniority, 'All seniority')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-remote">Remote type</label>
+          <select id="${config.modeId}-remote" data-filter="remoteType">${optionList(remoteTypes, state.filters.remoteType, 'All work modes')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-difficulty">Difficulty</label>
+          <select id="${config.modeId}-difficulty" data-filter="difficulty">${optionList(difficulties, state.filters.difficulty, 'All difficulty')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-urgency">Urgency</label>
+          <select id="${config.modeId}-urgency" data-filter="urgency">${optionList(urgencies, state.filters.urgency, 'All urgency')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-status">Status</label>
+          <select id="${config.modeId}-status" data-filter="status">${optionList(statuses, state.filters.status, 'All statuses')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-hub">Hub type</label>
+          <select id="${config.modeId}-hub" data-filter="hubType">${optionList(hubTypes, state.filters.hubType, 'All hub types')}</select>
+        </div>
+        <div class="field">
+          <label for="${config.modeId}-salary">Minimum salary</label>
+          <select id="${config.modeId}-salary" data-filter="salaryMin">
+            ${salarySteps.map(value => `<option value="${value}">${value ? `${formatNumber(value)}+` : 'Any salary'}</option>`).join('')}
+          </select>
+        </div>
+        <button type="reset" class="pill-button">Reset filters</button>
+      </form>
+      <div class="timeline-panel">
+        <div>
+          <label for="${config.modeId}-timeline">Timeline</label>
+          <input id="${config.modeId}-timeline" type="range" min="0" max="${timelinePeriods.length - 1}" value="0" data-action="timeline">
+        </div>
+        <button type="button" class="pill-button" data-action="play-timeline" aria-pressed="false">Play timeline</button>
+        <p class="timeline-summary"></p>
+      </div>
+      <div class="experience-grid">
+        <div class="stage ${escapeHTML(config.stageClass || '')}">
+          <div class="toolbar">
+            <div class="toolbar-group">${config.stageControls || ''}</div>
+            <span class="chip">${escapeHTML(config.modeLabel)}</span>
+          </div>
+          ${config.stageHTML}
+          <div class="tooltip" hidden></div>
+        </div>
+        <aside class="side-panel" aria-live="polite"></aside>
+      </div>
+      <section class="data-section" aria-label="Visible location data">
+        <div class="data-section-header">
+          <div>
+            <p class="eyebrow">Accessible data table</p>
+            <h3>Visible job locations</h3>
+          </div>
+          <p>Map visuals are supported by this keyboard-accessible table.</p>
+        </div>
+        <div class="table-wrap"></div>
+      </section>
+    </div>
+  `;
+
+  const refs = {
+    experience: root.querySelector('.experience'),
+    summary: root.querySelector('.summary-grid'),
+    filters: root.querySelector('.filter-panel'),
+    timeline: root.querySelector('[data-action="timeline"]'),
+    timelineSummary: root.querySelector('.timeline-summary'),
+    stage: root.querySelector('.stage'),
+    tooltip: root.querySelector('.tooltip'),
+    panel: root.querySelector('.side-panel'),
+    table: root.querySelector('.table-wrap')
+  };
+
+  const api = {
+    get state() {
+      return state;
+    },
+    get data() {
+      return currentData;
+    },
+    selectItem(type, itemOrId, options = {}) {
+      const id = typeof itemOrId === 'string' ? itemOrId : itemOrId?.id;
+      if (!id) return;
+      state.selectedType = type;
+      state.selectedId = id;
+      state.timelinePlaying = false;
+      stopTimeline();
+      update();
+      if (options.focus !== false && config.focusItem) config.focusItem(type, id, currentData, state);
+    },
+    clearSelection() {
+      state.selectedType = null;
+      state.selectedId = null;
+      update();
+      if (config.resetCamera) config.resetCamera(currentData, state);
+    },
+    setHover(type, id) {
+      state.hoveredType = type;
+      state.hoveredId = id;
+      if (config.renderMap) config.renderMap(refs, currentData, state, api);
+    },
+    clearHover() {
+      state.hoveredType = null;
+      state.hoveredId = null;
+      hideTooltip(refs);
+      if (config.renderMap) config.renderMap(refs, currentData, state, api);
+    },
+    showTooltip(html, event) {
+      showTooltip(refs, html, event);
+    },
+    hideTooltip() {
+      hideTooltip(refs);
+    },
+    update
+  };
+
+  bindCommonControls(root, refs, state, api, config);
+  if (config.init) cleanup = config.init(refs, state, api);
+  update();
+
+  return () => {
+    stopTimeline();
+    if (cleanup) cleanup();
+  };
+
+  function update() {
+    currentData = getVisibleData(state.filters, state.periodId);
+    const selected = selectedItemFromState(currentData, state);
+    if (!selected) {
+      state.selectedId = null;
+      state.selectedType = null;
+    }
+    renderSummary(refs.summary, getSummary(currentData));
+    renderTimeline(refs, state, currentData);
+    renderPanel(refs.panel, currentData, state, selectedItemFromState(currentData, state), config);
+    renderTable(refs.table, currentData, state, api);
+    updateFilterValues(refs.filters, state.filters);
+    const pauseButton = root.querySelector('[data-action="pause-motion"]');
+    pauseButton.textContent = state.paused ? 'Resume motion' : 'Pause motion';
+    pauseButton.setAttribute('aria-pressed', String(state.paused));
+    const playButton = root.querySelector('[data-action="play-timeline"]');
+    playButton.textContent = state.timelinePlaying ? 'Pause timeline' : 'Play timeline';
+    playButton.setAttribute('aria-pressed', String(state.timelinePlaying));
+    if (config.renderMap) config.renderMap(refs, currentData, state, api);
+  }
+
+  function stopTimeline() {
+    if (timelineTimer) window.clearInterval(timelineTimer);
+    timelineTimer = null;
+    state.timelinePlaying = false;
+  }
+
+  function startTimeline() {
+    stopTimeline();
+    if (state.reduceMotion) return;
+    state.timelinePlaying = true;
+    timelineTimer = window.setInterval(() => {
+      const currentIndex = timelinePeriods.findIndex(period => period.id === state.periodId);
+      const next = (currentIndex + 1) % timelinePeriods.length;
+      state.periodId = timelinePeriods[next].id;
+      refs.timeline.value = String(next);
+      update();
+    }, 1800);
+  }
+
+  function bindCommonControls(container, refsForControls, stateForControls, apiForControls, configForControls) {
+    refsForControls.filters.addEventListener('input', event => {
+      const control = event.target.closest('[data-filter]');
+      if (!control) return;
+      stateForControls.filters[control.dataset.filter] = control.value;
+      stateForControls.selectedId = null;
+      stateForControls.selectedType = null;
+      update();
+    });
+    refsForControls.filters.addEventListener('change', event => {
+      const control = event.target.closest('[data-filter]');
+      if (!control) return;
+      stateForControls.filters[control.dataset.filter] = control.value;
+      stateForControls.selectedId = null;
+      stateForControls.selectedType = null;
+      update();
+    });
+    refsForControls.filters.addEventListener('reset', event => {
+      event.preventDefault();
+      stateForControls.filters = getDefaultFilters();
+      stateForControls.selectedId = null;
+      stateForControls.selectedType = null;
+      update();
+    });
+    container.querySelector('[data-action="reset-camera"]').addEventListener('click', () => {
+      if (configForControls.resetCamera) configForControls.resetCamera(currentData, stateForControls);
+      update();
+    });
+    container.querySelector('[data-action="clear-selection"]').addEventListener('click', apiForControls.clearSelection);
+    container.querySelector('[data-action="pause-motion"]').addEventListener('click', () => {
+      stateForControls.paused = !stateForControls.paused;
+      update();
+    });
+    container.querySelector('[data-action="reduce-motion"]').addEventListener('change', event => {
+      stateForControls.reduceMotion = event.target.checked;
+      if (stateForControls.reduceMotion) {
+        stateForControls.paused = true;
+        stopTimeline();
+      }
+      update();
+    });
+    container.querySelector('[data-action="export-report"]').addEventListener('click', () => exportReport(configForControls, currentData, stateForControls));
+    refsForControls.timeline.addEventListener('input', event => {
+      stopTimeline();
+      stateForControls.periodId = timelinePeriods[Number(event.target.value)]?.id || timelinePeriods[0].id;
+      update();
+    });
+    container.querySelector('[data-action="play-timeline"]').addEventListener('click', () => {
+      if (stateForControls.timelinePlaying) {
+        stopTimeline();
+        update();
+      } else {
+        startTimeline();
+        update();
+      }
+    });
+  }
+}
+
+function updateFilterValues(form, filters) {
+  Object.entries(filters).forEach(([key, value]) => {
+    const control = form.querySelector(`[data-filter="${key}"]`);
+    if (control && control.value !== String(value)) control.value = String(value);
+  });
+}
+
+function renderSummary(container, summary) {
+  const cards = [
+    ['Total open roles', formatNumber(summary.totalOpenRoles)],
+    ['Active job locations', formatNumber(summary.activeLocations)],
+    ['Highest demand city', summary.highestDemandCity],
+    ['Hardest role to fill', summary.hardestRole],
+    ['Fastest growing market', summary.fastestMarket],
+    ['Avg applicants per role', formatNumber(summary.averageApplicantsPerRole)]
+  ];
+  container.innerHTML = cards.map(([label, value]) => `
+    <article class="summary-card">
+      <span>${escapeHTML(label)}</span>
+      <strong>${escapeHTML(value)}</strong>
+    </article>
+  `).join('');
+}
+
+function renderTimeline(refs, state, data) {
+  const index = timelinePeriods.findIndex(period => period.id === state.periodId);
+  refs.timeline.value = String(Math.max(0, index));
+  refs.timelineSummary.textContent = `${data.period.label}: ${data.period.summary}`;
+}
+
+function renderPanel(panel, data, state, selected, config) {
+  if (!selected) {
+    panel.innerHTML = `
+      <div class="panel-card panel-card-accent">
+        <p class="eyebrow">${escapeHTML(config.emptyEyebrow || 'Nothing selected')}</p>
+        <h3>${escapeHTML(config.emptyTitle || 'Inspect the map')}</h3>
+        <p>${escapeHTML(config.emptyText || 'Select a marker, route, hub, risk region, or table row to inspect details.')}</p>
+      </div>
+      <div class="panel-card">
+        <h3>Current view</h3>
+        <p>${escapeHTML(config.description)}</p>
+      </div>
+      <div class="panel-card">
+        <h3>Visible data</h3>
+        <div class="metric-grid">
+          <div class="metric"><span>Locations</span><strong>${data.visibleLocations.length}</strong></div>
+          <div class="metric"><span>Jobs</span><strong>${data.visibleJobs.length}</strong></div>
+          <div class="metric"><span>Routes</span><strong>${data.visibleRoutes.length}</strong></div>
+          <div class="metric"><span>Hubs</span><strong>${data.visibleHubs.length}</strong></div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.selectedType === 'route') {
+    panel.innerHTML = routePanel(selected);
+    return;
+  }
+
+  if (state.selectedType === 'hub') {
+    panel.innerHTML = hubPanel(selected, data);
+    return;
+  }
+
+  if (state.selectedType === 'risk') {
+    panel.innerHTML = riskPanel(selected);
+    return;
+  }
+
+  panel.innerHTML = locationPanel(selected, data);
+}
+
+function locationPanel(location, data) {
+  const relatedJobs = data.visibleJobs.filter(job => job.locationId === location.id).slice(0, 5);
+  const categories = [...new Set(relatedJobs.map(job => job.category))];
+  return `
+    <div class="panel-card panel-card-accent">
+      <p class="eyebrow">Selected location</p>
+      <h3>${escapeHTML(location.city)}, ${escapeHTML(location.country)}</h3>
+      <p>${escapeHTML(location.insight)}</p>
+      <div class="metric-grid">
+        <div class="metric"><span>Demand</span><strong>${location.demandScore}</strong></div>
+        <div class="metric"><span>Supply</span><strong>${location.supplyScore}</strong></div>
+        <div class="metric"><span>Open roles</span><strong>${formatNumber(location.openRoles)}</strong></div>
+        <div class="metric"><span>Applicants</span><strong>${formatNumber(location.applicants)}</strong></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-${difficultyClass(location.hiringDifficulty)}">${escapeHTML(location.hiringDifficulty)} difficulty</span>
+        <span class="chip">${escapeHTML(location.trend)} trend</span>
+        <span class="chip">${formatMoney(location.averageSalary, location.currency)} avg salary</span>
+      </div>
+    </div>
+    <div class="panel-card">
+      <h3>Top categories</h3>
+      <div class="chip-row">${(categories.length ? categories : [location.topCategory]).map(category => `<span class="chip">${escapeHTML(category)}</span>`).join('')}</div>
+    </div>
+    <div class="panel-card">
+      <h3>Related jobs</h3>
+      ${relatedJobs.length ? `<div class="job-list">${relatedJobs.map(job => jobListItem(job)).join('')}</div>` : '<p>No jobs in this region match the current filters.</p>'}
+    </div>
+  `;
+}
+
+function routePanel(route) {
+  return `
+    <div class="panel-card panel-card-accent">
+      <p class="eyebrow">Selected route</p>
+      <h3>${escapeHTML(route.fromCity)} to ${escapeHTML(route.toCity)}</h3>
+      <p>${escapeHTML(route.insight)}</p>
+      <div class="metric-grid">
+        <div class="metric"><span>Category</span><strong>${escapeHTML(route.category)}</strong></div>
+        <div class="metric"><span>Volume</span><strong>${formatNumber(route.volume)}</strong></div>
+        <div class="metric"><span>Conversion</span><strong>${route.conversionRate}%</strong></div>
+        <div class="metric"><span>Trend</span><strong>${escapeHTML(route.trend)}</strong></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip">${escapeHTML(route.status)}</span>
+        <span class="chip">${escapeHTML(route.fromCountry)} origin</span>
+        <span class="chip">${escapeHTML(route.toCountry)} destination</span>
+      </div>
+    </div>
+  `;
+}
+
+function hubPanel(hub, data) {
+  const relatedJobs = data.visibleJobs.filter(job => hub.connectedCities.includes(job.city) || job.city === hub.city).slice(0, 5);
+  return `
+    <div class="panel-card panel-card-accent">
+      <p class="eyebrow">Selected hub</p>
+      <h3>${escapeHTML(hub.city)}, ${escapeHTML(hub.country)}</h3>
+      <p>${escapeHTML(hub.insight)}</p>
+      <div class="metric-grid">
+        <div class="metric"><span>Hub type</span><strong>${escapeHTML(hub.hubType)}</strong></div>
+        <div class="metric"><span>Active roles</span><strong>${formatNumber(hub.activeRoles)}</strong></div>
+        <div class="metric"><span>Candidate pool</span><strong>${formatNumber(hub.candidatePool)}</strong></div>
+        <div class="metric"><span>Reliability</span><strong>${hub.reliabilityScore}</strong></div>
+      </div>
+      <div class="chip-row">${hub.connectedCities.map(city => `<span class="chip">${escapeHTML(city)}</span>`).join('')}</div>
+    </div>
+    <div class="panel-card">
+      <h3>Related jobs</h3>
+      ${relatedJobs.length ? `<div class="job-list">${relatedJobs.map(job => jobListItem(job)).join('')}</div>` : '<p>No hub jobs match the current filters.</p>'}
+    </div>
+  `;
+}
+
+function riskPanel(risk) {
+  return `
+    <div class="panel-card panel-card-accent">
+      <p class="eyebrow">Selected demand record</p>
+      <h3>${escapeHTML(risk.city)}, ${escapeHTML(risk.country)}</h3>
+      <p>${escapeHTML(risk.reason)}</p>
+      <div class="metric-grid">
+        <div class="metric"><span>Demand</span><strong>${risk.demandScore}</strong></div>
+        <div class="metric"><span>Supply</span><strong>${risk.supplyScore}</strong></div>
+        <div class="metric"><span>Open roles</span><strong>${formatNumber(risk.openRoles)}</strong></div>
+        <div class="metric"><span>Applicants</span><strong>${formatNumber(risk.applicants)}</strong></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-${difficultyClass(risk.difficulty)}">${escapeHTML(risk.difficulty)}</span>
+        <span class="chip">${escapeHTML(risk.severity)}</span>
+        <span class="chip">${escapeHTML(risk.trend)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function jobListItem(job) {
+  return `
+    <article class="job-item">
+      <strong>${escapeHTML(job.title)}</strong>
+      <span>${escapeHTML(job.company)} · ${escapeHTML(job.category)}</span>
+      <span>${formatSalaryRange(job)} · ${job.openRoles} roles · ${job.applicants} applicants</span>
+    </article>
+  `;
+}
+
+function renderTable(container, data, state, api) {
+  const rows = [...data.visibleLocations].sort((a, b) => compareRows(a, b, state.sortKey, state.sortDir));
+  if (!rows.length) {
+    container.innerHTML = '<div class="empty-state">No matching job locations. Adjust filters or reset the view.</div>';
+    return;
+  }
+
+  const headings = [
+    ['city', 'City'],
+    ['country', 'Country'],
+    ['topCategory', 'Top category'],
+    ['openRoles', 'Open roles'],
+    ['applicants', 'Applicants'],
+    ['demandScore', 'Demand'],
+    ['supplyScore', 'Supply'],
+    ['hiringDifficulty', 'Difficulty'],
+    ['trend', 'Trend'],
+    ['status', 'Status']
+  ];
+
+  container.innerHTML = `
+    <table class="data-table">
+      <thead>
+        <tr>${headings.map(([key, label]) => `<th scope="col"><button type="button" data-sort="${key}">${escapeHTML(label)}${state.sortKey === key ? ` <span aria-hidden="true">${state.sortDir === 'asc' ? 'up' : 'down'}</span>` : ''}</button></th>`).join('')}</tr>
+      </thead>
+      <tbody>
+        ${rows.map(location => `
+          <tr data-location="${location.id}" class="${state.selectedType === 'location' && state.selectedId === location.id ? 'is-selected' : ''}">
+            <td><button type="button" class="table-city-button" data-location="${location.id}">${escapeHTML(location.city)}</button></td>
+            <td>${escapeHTML(location.country)}</td>
+            <td>${escapeHTML(location.topCategory)}</td>
+            <td>${formatNumber(location.openRoles)}</td>
+            <td>${formatNumber(location.applicants)}</td>
+            <td><span class="score-badge">${location.demandScore}</span></td>
+            <td><span class="score-badge">${location.supplyScore}</span></td>
+            <td><span class="status-badge status-${difficultyClass(location.hiringDifficulty)}">${escapeHTML(location.hiringDifficulty)}</span></td>
+            <td>${escapeHTML(location.trend)}</td>
+            <td>${escapeHTML(location.status)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+
+  container.querySelectorAll('[data-sort]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (state.sortKey === button.dataset.sort) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      else {
+        state.sortKey = button.dataset.sort;
+        state.sortDir = 'desc';
+      }
+      api.update();
+    });
+  });
+
+  container.querySelectorAll('tbody tr').forEach(row => {
+    row.addEventListener('click', () => api.selectItem('location', row.dataset.location));
+  });
+  container.querySelectorAll('.table-city-button').forEach(button => {
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      api.selectItem('location', button.dataset.location);
+    });
+  });
+}
+
+function compareRows(a, b, key, dir) {
+  const left = a[key];
+  const right = b[key];
+  let result = 0;
+  if (typeof left === 'number' && typeof right === 'number') result = left - right;
+  else result = String(left).localeCompare(String(right));
+  return dir === 'asc' ? result : -result;
+}
+
+function showTooltip(refs, html, event) {
+  const rect = refs.stage.getBoundingClientRect();
+  const x = clamp(event.clientX - rect.left, 156, rect.width - 156);
+  const y = clamp(event.clientY - rect.top, 70, rect.height - 18);
+  refs.tooltip.hidden = false;
+  refs.tooltip.innerHTML = html;
+  refs.tooltip.style.left = `${x}px`;
+  refs.tooltip.style.top = `${y}px`;
+}
+
+function hideTooltip(refs) {
+  refs.tooltip.hidden = true;
+}
+
+function exportReport(config, data, state) {
+  const selected = selectedItemFromState(data, state);
+  const report = {
+    mode: config.title,
+    activeFilters: state.filters,
+    selectedItem: selected ? { type: state.selectedType, ...selected } : null,
+    summaryMetrics: getSummary(data),
+    visibleJobs: data.visibleJobs,
+    visibleRoutes: data.visibleRoutes,
+    timestamp: new Date().toISOString(),
+    disclaimer: 'Sample report generated from local fake demo data. It is not production data and should not be used for real hiring decisions.'
+  };
+  const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `recruitment-map-report-${config.modeId}-${Date.now()}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export function markerTooltip(location) {
+  return `
+    <strong>${escapeHTML(location.city)}, ${escapeHTML(location.country)}</strong>
+    <span>Top category: ${escapeHTML(location.topCategory)}</span>
+    <span>Open roles: ${formatNumber(location.openRoles)} · Applicants: ${formatNumber(location.applicants)}</span>
+    <span>Demand ${location.demandScore} · Supply ${location.supplyScore}</span>
+    <span>Difficulty: ${escapeHTML(location.hiringDifficulty)} · Trend ${escapeHTML(location.trend)}</span>
+  `;
+}
+
+export function routeTooltip(route) {
+  return `
+    <strong>${escapeHTML(route.fromCity)} to ${escapeHTML(route.toCity)}</strong>
+    <span>${escapeHTML(route.category)} · ${formatNumber(route.volume)} candidates</span>
+    <span>${route.conversionRate}% conversion · ${escapeHTML(route.trend)}</span>
+    <span>${escapeHTML(route.status)}</span>
+  `;
+}
+
+export function hubTooltip(hub) {
+  return `
+    <strong>${escapeHTML(hub.city)} ${escapeHTML(hub.hubType)}</strong>
+    <span>${formatNumber(hub.activeRoles)} active roles · ${formatNumber(hub.candidatePool)} candidates</span>
+    <span>Reliability ${hub.reliabilityScore} · ${escapeHTML(hub.status)}</span>
+  `;
+}
+
+export function riskTooltip(risk) {
+  return `
+    <strong>${escapeHTML(risk.city)}, ${escapeHTML(risk.country)}</strong>
+    <span>${escapeHTML(risk.severity)} · ${escapeHTML(risk.difficulty)}</span>
+    <span>Demand ${risk.demandScore} · Supply ${risk.supplyScore}</span>
+    <span>${escapeHTML(risk.trend)}</span>
+  `;
+}
+
+export function colourForDifficulty(value) {
+  return statusColour(value);
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruitment Maps Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <div class="hero-panel">
+        <div class="control-card" aria-label="Map controls">
+          <label for="experienceSelect">Choose map experience</label>
+          <select id="experienceSelect">
+            <option value="globe">Immersive 3D globe</option>
+            <option value="vector">Vector command map</option>
+            <option value="atlas">Atlas dashboard map</option>
+            <option value="hologram">Holographic talent radar</option>
+          </select>
+          <div class="mini-stats" aria-label="Demo summary">
+            <span><strong>20</strong> locations</span>
+            <span><strong>4</strong> map modes</span>
+            <span><strong>40</strong> fake jobs</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="experience-frame" aria-live="polite">
+        <div id="mapRoot" class="map-root"></div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
