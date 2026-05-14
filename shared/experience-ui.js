@@ -209,74 +209,6 @@ export function createMapExperience(root, config) {
 
   root.innerHTML = `
     <div class="experience enhanced-experience" data-mode="${escapeHTML(config.modeId)}">
-      <div class="experience-topline">
-        <div>
-          <p class="eyebrow">${escapeHTML(config.eyebrow)}</p>
-          <h2>${escapeHTML(config.title)}</h2>
-          <p>${escapeHTML(config.description)}</p>
-        </div>
-        <div class="experience-actions" aria-label="Map actions">
-          <button type="button" class="pill-button" data-action="reset-camera">Reset camera</button>
-          <button type="button" class="pill-button" data-action="clear-selection">Clear selection</button>
-          <button type="button" class="pill-button" data-action="pause-motion" aria-pressed="${state.paused}">${state.paused ? 'Resume motion' : 'Pause motion'}</button>
-          <label class="toggle-control">
-            <input type="checkbox" data-action="reduce-motion"${state.reduceMotion ? ' checked' : ''}>
-            <span>Reduced motion</span>
-          </label>
-          <button type="button" class="pill-button" data-action="export-report">Export report</button>
-        </div>
-      </div>
-      <section class="summary-grid" aria-label="Filtered summary"></section>
-      <form class="filter-panel" aria-label="Job data filters">
-        <div class="field field-search">
-          <label for="${config.modeId}-search">Search</label>
-          <input id="${config.modeId}-search" type="search" data-filter="search" placeholder="City, country, role, company" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-category">Category</label>
-          <select id="${config.modeId}-category" data-filter="category">${optionList(jobCategories, state.filters.category, 'All categories')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-seniority">Seniority</label>
-          <select id="${config.modeId}-seniority" data-filter="seniority">${optionList(seniorities, state.filters.seniority, 'All seniority')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-remote">Remote type</label>
-          <select id="${config.modeId}-remote" data-filter="remoteType">${optionList(remoteTypes, state.filters.remoteType, 'All work modes')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-difficulty">Difficulty</label>
-          <select id="${config.modeId}-difficulty" data-filter="difficulty">${optionList(difficulties, state.filters.difficulty, 'All difficulty')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-urgency">Urgency</label>
-          <select id="${config.modeId}-urgency" data-filter="urgency">${optionList(urgencies, state.filters.urgency, 'All urgency')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-status">Status</label>
-          <select id="${config.modeId}-status" data-filter="status">${optionList(statuses, state.filters.status, 'All statuses')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-hub">Hub type</label>
-          <select id="${config.modeId}-hub" data-filter="hubType">${optionList(hubTypes, state.filters.hubType, 'All hub types')}</select>
-        </div>
-        <div class="field">
-          <label for="${config.modeId}-salary">Minimum salary</label>
-          <select id="${config.modeId}-salary" data-filter="salaryMin">
-            ${salarySteps.map(value => `<option value="${value}">${value ? `${formatNumber(value)}+` : 'Any salary'}</option>`).join('')}
-          </select>
-        </div>
-        <button type="reset" class="pill-button">Reset filters</button>
-      </form>
-      <div class="timeline-panel">
-        <div>
-          <label for="${config.modeId}-timeline">Timeline</label>
-          <input id="${config.modeId}-timeline" type="range" min="0" max="${timelinePeriods.length - 1}" value="0" data-action="timeline">
-        </div>
-        <button type="button" class="pill-button" data-action="play-timeline" aria-pressed="false">Play timeline</button>
-        <p class="timeline-summary"></p>
-      </div>
-      <section class="decision-grid" aria-label="Decision support tools"></section>
       <div class="experience-grid">
         <div class="stage ${escapeHTML(config.stageClass || '')}">
           <div class="toolbar">
@@ -286,21 +218,91 @@ export function createMapExperience(root, config) {
           ${config.stageHTML}
           <div class="tooltip" hidden></div>
         </div>
-        <aside class="side-panel" aria-live="polite"></aside>
+        <aside class="control-sidebar" aria-label="Map data controls">
+          <div class="experience-topline">
+            <div>
+              <p class="eyebrow">${escapeHTML(config.eyebrow)}</p>
+              <h2>${escapeHTML(config.title)}</h2>
+              <p>${escapeHTML(config.description)}</p>
+            </div>
+            <div class="experience-actions" aria-label="Map actions">
+              <button type="button" class="pill-button" data-action="reset-camera">Reset camera</button>
+              <button type="button" class="pill-button" data-action="clear-selection">Clear selection</button>
+              <button type="button" class="pill-button" data-action="pause-motion" aria-pressed="${state.paused}">${state.paused ? 'Resume motion' : 'Pause motion'}</button>
+              <label class="toggle-control">
+                <input type="checkbox" data-action="reduce-motion"${state.reduceMotion ? ' checked' : ''}>
+                <span>Reduced motion</span>
+              </label>
+              <button type="button" class="pill-button" data-action="export-report">Export report</button>
+            </div>
+          </div>
+          <section class="summary-grid" aria-label="Filtered summary"></section>
+          <form class="filter-panel" aria-label="Job data filters">
+            <div class="field field-search">
+              <label for="${config.modeId}-search">Search</label>
+              <input id="${config.modeId}-search" type="search" data-filter="search" placeholder="City, country, role, company" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-category">Category</label>
+              <select id="${config.modeId}-category" data-filter="category">${optionList(jobCategories, state.filters.category, 'All categories')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-seniority">Seniority</label>
+              <select id="${config.modeId}-seniority" data-filter="seniority">${optionList(seniorities, state.filters.seniority, 'All seniority')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-remote">Remote type</label>
+              <select id="${config.modeId}-remote" data-filter="remoteType">${optionList(remoteTypes, state.filters.remoteType, 'All work modes')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-difficulty">Difficulty</label>
+              <select id="${config.modeId}-difficulty" data-filter="difficulty">${optionList(difficulties, state.filters.difficulty, 'All difficulty')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-urgency">Urgency</label>
+              <select id="${config.modeId}-urgency" data-filter="urgency">${optionList(urgencies, state.filters.urgency, 'All urgency')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-status">Status</label>
+              <select id="${config.modeId}-status" data-filter="status">${optionList(statuses, state.filters.status, 'All statuses')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-hub">Hub type</label>
+              <select id="${config.modeId}-hub" data-filter="hubType">${optionList(hubTypes, state.filters.hubType, 'All hub types')}</select>
+            </div>
+            <div class="field">
+              <label for="${config.modeId}-salary">Minimum salary</label>
+              <select id="${config.modeId}-salary" data-filter="salaryMin">
+                ${salarySteps.map(value => `<option value="${value}">${value ? `${formatNumber(value)}+` : 'Any salary'}</option>`).join('')}
+              </select>
+            </div>
+            <button type="reset" class="pill-button">Reset filters</button>
+          </form>
+          <div class="timeline-panel">
+            <div>
+              <label for="${config.modeId}-timeline">Timeline</label>
+              <input id="${config.modeId}-timeline" type="range" min="0" max="${timelinePeriods.length - 1}" value="0" data-action="timeline">
+            </div>
+            <button type="button" class="pill-button" data-action="play-timeline" aria-pressed="false">Play timeline</button>
+            <p class="timeline-summary"></p>
+          </div>
+          <aside class="side-panel" aria-live="polite"></aside>
+          <section class="decision-grid" aria-label="Decision support tools"></section>
+          <section class="data-section" aria-label="Visible location data">
+            <div class="data-section-header">
+              <div>
+                <p class="eyebrow">Accessible data table</p>
+                <h3>Visible job locations</h3>
+              </div>
+              <div class="data-section-actions">
+                <p>Map visuals are supported by this keyboard-accessible table.</p>
+                <button type="button" class="pill-button" data-action="export-shortlist">Export current shortlist</button>
+              </div>
+            </div>
+            <div class="table-wrap"></div>
+          </section>
+        </aside>
       </div>
-      <section class="data-section" aria-label="Visible location data">
-        <div class="data-section-header">
-          <div>
-            <p class="eyebrow">Accessible data table</p>
-            <h3>Visible job locations</h3>
-          </div>
-          <div class="data-section-actions">
-            <p>Map visuals are supported by this keyboard-accessible table.</p>
-            <button type="button" class="pill-button" data-action="export-shortlist">Export current shortlist</button>
-          </div>
-        </div>
-        <div class="table-wrap"></div>
-      </section>
     </div>
   `;
 

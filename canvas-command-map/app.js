@@ -123,13 +123,13 @@ export function mount(root) {
 
   function background(width, height) {
     const grad = ctx.createRadialGradient(width * 0.5, height * 0.48, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.78);
-    grad.addColorStop(0, 'rgba(125,211,252,0.2)');
-    grad.addColorStop(0.45, 'rgba(59,130,246,0.07)');
-    grad.addColorStop(1, 'rgba(2,6,23,0.98)');
+    grad.addColorStop(0, 'rgba(248,251,255,0.98)');
+    grad.addColorStop(0.45, 'rgba(224,236,255,0.9)');
+    grad.addColorStop(1, 'rgba(197,216,244,0.84)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+    ctx.strokeStyle = 'rgba(64,88,128,0.12)';
     for (let x = -60; x < width + 80; x += 46) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -155,7 +155,7 @@ export function mount(root) {
       [[270,-105],[395,-220],[520,-140],[500,30],[360,105],[260,15]],
       [[70,170],[180,150],[235,235],[145,300],[40,250]]
     ];
-    ctx.strokeStyle = 'rgba(125,211,252,0.24)';
+    ctx.strokeStyle = 'rgba(45,87,255,0.22)';
     ctx.lineWidth = 1.2;
     paths.forEach(points => {
       ctx.beginPath();
@@ -184,7 +184,7 @@ export function mount(root) {
       const c2 = { x: to.x, y: to.y - lift };
       routeScreens.set(route.id, { route, from, to, c1, c2 });
 
-      ctx.strokeStyle = mode === 'flow' ? `rgba(167,139,250,${alpha})` : `rgba(125,211,252,${alpha * 0.65})`;
+      ctx.strokeStyle = mode === 'flow' ? `rgba(45,87,255,${alpha})` : `rgba(20,118,168,${alpha * 0.65})`;
       ctx.lineWidth = 1.2 + Math.min(6, route.volume / 42) + (selected ? 2 : 0);
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
@@ -213,7 +213,7 @@ export function mount(root) {
       const dimmed = currentState.selectedId && !selected && !isRelated(location);
       const value = mode === 'supply' ? location.supplyScore : mode === 'risk' ? location.demandScore - location.supplyScore + 55 : location.openRoles * 2;
       const radius = 12 + Math.min(38, Math.max(0, value) / 2.8);
-      const colour = mode === 'supply' ? '#6ee7b7' : mode === 'risk' ? statusColour(location.hiringDifficulty) : '#a78bfa';
+      const colour = mode === 'supply' ? '#34d6a3' : mode === 'risk' ? statusColour(location.hiringDifficulty) : '#2d57ff';
 
       ctx.save();
       ctx.globalAlpha = dimmed ? 0.28 : 1;
@@ -231,7 +231,7 @@ export function mount(root) {
       ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
       ctx.fill();
       if (selected || hovered || location.demandScore >= 86 || location.openRoles >= 10) {
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = '#05092d';
         ctx.font = selected || hovered ? '900 13px Inter, sans-serif' : '800 11px Inter, sans-serif';
         ctx.fillText(`${location.city} ${mode === 'supply' ? location.supplyScore : mode === 'risk' ? location.demandScore : location.openRoles}`, point.x + 13, point.y - 12);
       }
@@ -240,13 +240,13 @@ export function mount(root) {
   }
 
   function drawModePanel(width, height) {
-    ctx.fillStyle = 'rgba(2,6,23,0.78)';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
     roundRect(24, height - 136, 340, 108, 18);
     ctx.fill();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#05092d';
     ctx.font = '900 14px Inter, sans-serif';
     ctx.fillText(mode === 'flow' ? 'Candidate flow movement' : mode === 'risk' ? 'Demand minus supply pressure' : 'Available talent supply', 42, height - 102);
-    ctx.fillStyle = '#b8c1d6';
+    ctx.fillStyle = '#34435a';
     ctx.font = '12px Inter, sans-serif';
     ctx.fillText('Line thickness = route volume. Moving points = flow direction.', 42, height - 76);
     ctx.fillText('Marker numbers update from filters and timeline period.', 42, height - 54);
@@ -254,14 +254,14 @@ export function mount(root) {
 
   function drawEmpty(width, height) {
     if (currentData.visibleLocations.length || currentData.visibleRoutes.length) return;
-    ctx.fillStyle = 'rgba(2,6,23,0.78)';
+    ctx.fillStyle = 'rgba(255,255,255,0.84)';
     roundRect(width / 2 - 190, height / 2 - 48, 380, 96, 22);
     ctx.fill();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#05092d';
     ctx.font = '800 16px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('No matching flows', width / 2, height / 2 - 10);
-    ctx.fillStyle = '#b8c1d6';
+    ctx.fillStyle = '#34435a';
     ctx.font = '13px Inter, sans-serif';
     ctx.fillText('Adjust filters or reset the view.', width / 2, height / 2 + 16);
     ctx.textAlign = 'left';

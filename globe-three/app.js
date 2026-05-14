@@ -152,9 +152,9 @@ export function mount(root) {
 
   function drawBackground(width, height) {
     const gradient = ctx.createRadialGradient(width * 0.5, height * 0.5, 40, width * 0.5, height * 0.5, Math.max(width, height));
-    gradient.addColorStop(0, 'rgba(14,165,233,0.18)');
-    gradient.addColorStop(0.55, 'rgba(15,23,42,0.22)');
-    gradient.addColorStop(1, 'rgba(2,6,23,0.98)');
+    gradient.addColorStop(0, 'rgba(248,251,255,0.98)');
+    gradient.addColorStop(0.55, 'rgba(224,236,255,0.88)');
+    gradient.addColorStop(1, 'rgba(196,214,242,0.78)');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
     ctx.save();
@@ -162,7 +162,7 @@ export function mount(root) {
     for (let i = 0; i < 120; i += 1) {
       const x = (i * 89 + rotation * 1.8) % width;
       const y = (i * 47) % height;
-      ctx.fillStyle = `rgba(255,255,255,${0.08 + (i % 5) * 0.025})`;
+      ctx.fillStyle = `rgba(38,64,216,${0.04 + (i % 5) * 0.012})`;
       ctx.fillRect(x, y, 1.2, 1.2);
     }
     ctx.restore();
@@ -171,8 +171,8 @@ export function mount(root) {
   function drawAura(cx, cy, radius) {
     const gradient = ctx.createRadialGradient(cx, cy, radius * 0.3, cx, cy, radius * 1.9);
     gradient.addColorStop(0, 'rgba(56,189,248,0.2)');
-    gradient.addColorStop(0.5, 'rgba(167,139,250,0.14)');
-    gradient.addColorStop(1, 'rgba(2,6,23,0)');
+    gradient.addColorStop(0.5, 'rgba(120,155,255,0.14)');
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = gradient;
     ctx.beginPath();
     ctx.arc(cx, cy, radius * 1.9, 0, Math.PI * 2);
@@ -310,12 +310,12 @@ export function mount(root) {
     const label = `${location.city} · ${location.demandScore}`;
     ctx.font = '800 13px Inter, sans-serif';
     const width = ctx.measureText(label).width + 22;
-    ctx.fillStyle = 'rgba(2,6,23,0.86)';
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
     ctx.strokeStyle = colour;
     roundRect(point.x + 16, point.y - 34, width, 28, 12);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#05092d';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, point.x + 27, point.y - 20);
@@ -324,10 +324,10 @@ export function mount(root) {
   function drawLegend(width, height) {
     const x = 24;
     const y = height - 130;
-    ctx.fillStyle = 'rgba(2,6,23,0.72)';
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
     roundRect(x, y, 250, 104, 18);
     ctx.fill();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#05092d';
     ctx.font = '800 13px Inter, sans-serif';
     ctx.fillText('Marker size = open roles', x + 16, y + 28);
     ['Critical', 'High', 'Medium', 'Low'].forEach((label, index) => {
@@ -335,7 +335,7 @@ export function mount(root) {
       ctx.beginPath();
       ctx.arc(x + 22, y + 52 + index * 15, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#b8c1d6';
+      ctx.fillStyle = '#34435a';
       ctx.font = '700 11px Inter, sans-serif';
       ctx.fillText(label, x + 36, y + 56 + index * 15);
     });
@@ -343,14 +343,14 @@ export function mount(root) {
 
   function drawEmptyState(width, height) {
     if (currentData.visibleLocations.length) return;
-    ctx.fillStyle = 'rgba(2,6,23,0.78)';
+    ctx.fillStyle = 'rgba(255,255,255,0.84)';
     roundRect(width / 2 - 190, height / 2 - 48, 380, 96, 22);
     ctx.fill();
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#05092d';
     ctx.font = '800 16px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('No matching job locations', width / 2, height / 2 - 10);
-    ctx.fillStyle = '#b8c1d6';
+    ctx.fillStyle = '#34435a';
     ctx.font = '13px Inter, sans-serif';
     ctx.fillText('Adjust filters or reset the view.', width / 2, height / 2 + 16);
   }

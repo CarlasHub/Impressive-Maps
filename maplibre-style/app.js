@@ -63,8 +63,9 @@ export function mount(root) {
       svg.innerHTML = `
         <defs>
           <linearGradient id="atlasTile" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stop-color="rgba(8,13,31,0.98)" />
-            <stop offset="1" stop-color="rgba(2,6,23,0.98)" />
+            <stop offset="0" stop-color="rgba(248,251,255,0.98)" />
+            <stop offset="0.62" stop-color="rgba(225,237,255,0.92)" />
+            <stop offset="1" stop-color="rgba(204,222,249,0.88)" />
           </linearGradient>
           <filter id="atlasGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
@@ -129,8 +130,8 @@ export function mount(root) {
 
   function grid() {
     const lines = [];
-    for (let x = 0; x <= 1100; x += 44) lines.push(`<line x1="${x}" y1="0" x2="${x}" y2="680" stroke="rgba(148,163,184,0.06)" />`);
-    for (let y = 0; y <= 680; y += 44) lines.push(`<line x1="0" y1="${y}" x2="1100" y2="${y}" stroke="rgba(148,163,184,0.06)" />`);
+    for (let x = 0; x <= 1100; x += 44) lines.push(`<line x1="${x}" y1="0" x2="${x}" y2="680" stroke="rgba(64,88,128,0.1)" />`);
+    for (let y = 0; y <= 680; y += 44) lines.push(`<line x1="0" y1="${y}" x2="1100" y2="${y}" stroke="rgba(64,88,128,0.09)" />`);
     return `<g aria-hidden="true">${lines.join('')}</g>`;
   }
 
@@ -157,7 +158,7 @@ export function mount(root) {
       return `
         <path data-connection="${hub.id}" tabindex="0" role="button" aria-label="${escapeHTML(hub.city)} connection to ${escapeHTML(city)}"
           d="M${hubPoint.x} ${hubPoint.y} Q${(hubPoint.x + point.x) / 2} ${Math.min(hubPoint.y, point.y) - 55} ${point.x} ${point.y}"
-          fill="none" stroke="${selected ? '#f8fafc' : '#7dd3fc'}" stroke-width="${width}" opacity="${dimmed ? 0.16 : selected ? 0.78 : 0.36}" stroke-linecap="round" />
+          fill="none" stroke="${selected ? '#2640d8' : '#2d57ff'}" stroke-width="${width}" opacity="${dimmed ? 0.16 : selected ? 0.82 : 0.38}" stroke-linecap="round" />
       `;
     }).join('');
   }
@@ -173,9 +174,10 @@ export function mount(root) {
     return `
       <g class="hub-node" data-hub="${hub.id}" tabindex="0" role="button" opacity="${dimmed ? 0.32 : 1}" aria-label="${escapeHTML(hub.city)} ${escapeHTML(hub.hubType)}, ${hub.activeRoles} active roles">
         <circle cx="${point.x}" cy="${point.y}" r="${size + (selected ? 22 : hovered ? 16 : 10)}" fill="${colour}" opacity="${selected ? 0.24 : 0.14}" filter="url(#atlasGlow)" />
-        <polygon points="${points}" fill="${colour}" stroke="${selected ? '#fff' : 'rgba(255,255,255,0.68)'}" stroke-width="${selected ? 3 : 1.3}" />
-        <text x="${point.x + size + 12}" y="${point.y - 8}" fill="#f8fafc" font-size="12" font-weight="900">${escapeHTML(hub.city)}</text>
-        <text x="${point.x + size + 12}" y="${point.y + 10}" fill="#b8c1d6" font-size="11">${escapeHTML(hub.hubType)} · ${formatNumber(hub.candidatePool)}</text>
+        <polygon points="${points}" fill="${colour}" stroke="${selected ? '#2640d8' : 'rgba(255,255,255,0.9)'}" stroke-width="${selected ? 3 : 1.3}" />
+        <rect x="${point.x + size + 8}" y="${point.y - 25}" width="142" height="40" rx="10" fill="rgba(255,255,255,0.78)" stroke="rgba(38,64,216,0.14)" />
+        <text x="${point.x + size + 18}" y="${point.y - 8}" fill="#05092d" font-size="12" font-weight="900">${escapeHTML(hub.city)}</text>
+        <text x="${point.x + size + 18}" y="${point.y + 10}" fill="#34435a" font-size="11">${escapeHTML(hub.hubType)} · ${formatNumber(hub.candidatePool)}</text>
       </g>
     `;
   }
@@ -187,7 +189,7 @@ export function mount(root) {
     return `
       <g class="region-button" data-location="${location.id}" tabindex="0" role="button" opacity="${state.selectedId && !selected ? 0.52 : 1}" aria-label="${escapeHTML(location.city)}, ${location.openRoles} roles">
         <circle cx="${point.x}" cy="${point.y}" r="${selected ? 18 : 11}" fill="${colour}" opacity="0.18" />
-        <circle cx="${point.x}" cy="${point.y}" r="6" fill="${colour}" stroke="${selected ? '#fff' : 'rgba(255,255,255,0.62)'}" stroke-width="${selected ? 2.5 : 1}" />
+        <circle cx="${point.x}" cy="${point.y}" r="6" fill="${colour}" stroke="${selected ? '#2640d8' : 'rgba(255,255,255,0.9)'}" stroke-width="${selected ? 2.5 : 1}" />
       </g>
     `;
   }
@@ -195,10 +197,10 @@ export function mount(root) {
   function legend() {
     return `
       <g transform="translate(24 560)" class="svg-legend" aria-hidden="true">
-        <rect width="326" height="92" rx="18" fill="rgba(2,6,23,0.78)" stroke="rgba(148,163,184,0.24)" />
-        <text x="18" y="30" fill="#f8fafc" font-size="14" font-weight="900">Hub size = candidate pool</text>
-        <text x="18" y="56" fill="#b8c1d6" font-size="12">Diamonds are hubs. Lines are connected markets.</text>
-        <text x="18" y="76" fill="#b8c1d6" font-size="12">Use hub type filter to isolate network types.</text>
+        <rect width="326" height="92" rx="18" fill="rgba(255,255,255,0.82)" stroke="rgba(38,64,216,0.18)" />
+        <text x="18" y="30" fill="#05092d" font-size="14" font-weight="900">Hub size = candidate pool</text>
+        <text x="18" y="56" fill="#34435a" font-size="12">Diamonds are hubs. Lines are connected markets.</text>
+        <text x="18" y="76" fill="#34435a" font-size="12">Use hub type filter to isolate network types.</text>
       </g>
     `;
   }
@@ -206,9 +208,9 @@ export function mount(root) {
   function emptySvg() {
     return `
       <g transform="translate(356 292)">
-        <rect width="388" height="96" rx="22" fill="rgba(2,6,23,0.78)" stroke="rgba(148,163,184,0.24)" />
-        <text x="194" y="41" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="900">No matching hubs</text>
-        <text x="194" y="66" text-anchor="middle" fill="#b8c1d6" font-size="13">Adjust filters or reset the view.</text>
+        <rect width="388" height="96" rx="22" fill="rgba(255,255,255,0.84)" stroke="rgba(38,64,216,0.18)" />
+        <text x="194" y="41" text-anchor="middle" fill="#05092d" font-size="17" font-weight="900">No matching hubs</text>
+        <text x="194" y="66" text-anchor="middle" fill="#34435a" font-size="13">Adjust filters or reset the view.</text>
       </g>
     `;
   }

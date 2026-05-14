@@ -34,8 +34,9 @@ export function mount(root) {
       svg.innerHTML = `
         <defs>
           <radialGradient id="vectorOcean" cx="50%" cy="45%" r="72%">
-            <stop offset="0%" stop-color="rgba(56,189,248,0.18)" />
-            <stop offset="100%" stop-color="rgba(2,6,23,0.94)" />
+            <stop offset="0%" stop-color="rgba(248,251,255,0.98)" />
+            <stop offset="58%" stop-color="rgba(224,236,255,0.92)" />
+            <stop offset="100%" stop-color="rgba(203,221,249,0.86)" />
           </radialGradient>
           <filter id="vectorGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
@@ -80,8 +81,8 @@ export function mount(root) {
 
   function grid() {
     const lines = [];
-    for (let x = 0; x <= 1100; x += 55) lines.push(`<line x1="${x}" y1="0" x2="${x - 120}" y2="680" stroke="rgba(148,163,184,0.07)" />`);
-    for (let y = 0; y <= 680; y += 55) lines.push(`<line x1="0" y1="${y}" x2="1100" y2="${y}" stroke="rgba(148,163,184,0.07)" />`);
+    for (let x = 0; x <= 1100; x += 55) lines.push(`<line x1="${x}" y1="0" x2="${x - 120}" y2="680" stroke="rgba(64,88,128,0.12)" />`);
+    for (let y = 0; y <= 680; y += 55) lines.push(`<line x1="0" y1="${y}" x2="1100" y2="${y}" stroke="rgba(64,88,128,0.1)" />`);
     return `<g aria-hidden="true">${lines.join('')}</g>`;
   }
 
@@ -107,9 +108,9 @@ export function mount(root) {
     return `
       <g class="risk-node" data-risk="${risk.id}" tabindex="0" role="button" aria-label="${escapeHTML(risk.city)} risk ${risk.difficulty}, demand ${risk.demandScore}">
         <circle cx="${point.x}" cy="${point.y}" r="${radius}" fill="${colour}" opacity="${opacity}" filter="url(#vectorGlow)" />
-        <circle cx="${point.x}" cy="${point.y}" r="${selected ? radius + 7 : radius}" fill="none" stroke="${selected ? '#fff' : colour}" stroke-width="${selected ? 3 : 1.4}" stroke-dasharray="8 8" />
-        <rect x="${point.x - 24}" y="${point.y - 54}" width="48" height="28" rx="14" fill="rgba(2,6,23,0.9)" stroke="${colour}" pointer-events="all" />
-        <text x="${point.x}" y="${point.y - 35}" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="900" pointer-events="none">${metric === 'supply' ? risk.supplyScore : metric === 'difficulty' ? risk.difficulty[0] : risk.demandScore}</text>
+        <circle cx="${point.x}" cy="${point.y}" r="${selected ? radius + 7 : radius}" fill="none" stroke="${selected ? '#2640d8' : colour}" stroke-width="${selected ? 3 : 1.4}" stroke-dasharray="8 8" />
+        <rect x="${point.x - 24}" y="${point.y - 54}" width="48" height="28" rx="14" fill="rgba(255,255,255,0.88)" stroke="${colour}" pointer-events="all" />
+        <text x="${point.x}" y="${point.y - 35}" text-anchor="middle" fill="#05092d" font-size="13" font-weight="900" pointer-events="none">${metric === 'supply' ? risk.supplyScore : metric === 'difficulty' ? risk.difficulty[0] : risk.demandScore}</text>
       </g>
     `;
   }
@@ -125,11 +126,11 @@ export function mount(root) {
     return `
       <g class="region-button ${selected ? 'is-selected-svg' : ''}" data-location="${location.id}" tabindex="0" role="button" opacity="${dimmed ? 0.32 : 1}" aria-label="${escapeHTML(location.city)}, ${location.openRoles} open roles, ${location.hiringDifficulty} difficulty">
         <circle cx="${point.x}" cy="${point.y}" r="${size + (selected ? 16 : hovered ? 10 : 6)}" fill="${colour}" opacity="${selected ? 0.26 : 0.14}" />
-        <circle cx="${point.x}" cy="${point.y}" r="${size}" fill="${colour}" stroke="${selected ? '#fff' : 'rgba(255,255,255,0.68)'}" stroke-width="${selected ? 3 : 1.4}" />
+        <circle cx="${point.x}" cy="${point.y}" r="${size}" fill="${colour}" stroke="${selected ? '#2640d8' : 'rgba(255,255,255,0.9)'}" stroke-width="${selected ? 3 : 1.4}" />
         ${showLabel ? `
-          <rect x="${point.x + 14}" y="${point.y - 25}" width="118" height="39" rx="10" fill="rgba(4,18,27,0.72)" stroke="rgba(156,226,255,0.2)" />
-          <text x="${point.x + 24}" y="${point.y - 9}" fill="#f8fafc" font-size="12" font-weight="800">${escapeHTML(location.city)}</text>
-          <text x="${point.x + 24}" y="${point.y + 7}" fill="#c8d8e2" font-size="11">${formatNumber(location.openRoles)} roles · ${location.hiringDifficulty}</text>
+          <rect x="${point.x + 14}" y="${point.y - 25}" width="118" height="39" rx="10" fill="rgba(255,255,255,0.84)" stroke="rgba(38,64,216,0.18)" />
+          <text x="${point.x + 24}" y="${point.y - 9}" fill="#05092d" font-size="12" font-weight="800">${escapeHTML(location.city)}</text>
+          <text x="${point.x + 24}" y="${point.y + 7}" fill="#34435a" font-size="11">${formatNumber(location.openRoles)} roles · ${location.hiringDifficulty}</text>
         ` : ''}
       </g>
     `;
@@ -138,12 +139,12 @@ export function mount(root) {
   function legend(activeMetric) {
     return `
       <g transform="translate(24 500)" class="svg-legend" aria-hidden="true">
-        <rect width="300" height="142" rx="18" fill="rgba(2,6,23,0.78)" stroke="rgba(148,163,184,0.24)" />
-        <text x="18" y="30" fill="#f8fafc" font-size="14" font-weight="900">Heat metric: ${escapeHTML(activeMetric)}</text>
+        <rect width="300" height="142" rx="18" fill="rgba(255,255,255,0.82)" stroke="rgba(38,64,216,0.18)" />
+        <text x="18" y="30" fill="#05092d" font-size="14" font-weight="900">Heat metric: ${escapeHTML(activeMetric)}</text>
         ${['Critical', 'High', 'Medium', 'Low'].map((label, index) => `
           <circle cx="26" cy="${56 + index * 20}" r="6" fill="${statusColour(label)}" />
-          <text x="42" y="${60 + index * 20}" fill="#dbeafe" font-size="12">${label}</text>
-          <text x="130" y="${60 + index * 20}" fill="#b8c1d6" font-size="12">${label === 'Critical' ? 'Immediate' : label === 'High' ? 'Attention' : label === 'Medium' ? 'Watch' : 'Opportunity'}</text>
+          <text x="42" y="${60 + index * 20}" fill="#05092d" font-size="12">${label}</text>
+          <text x="130" y="${60 + index * 20}" fill="#34435a" font-size="12">${label === 'Critical' ? 'Immediate' : label === 'High' ? 'Attention' : label === 'Medium' ? 'Watch' : 'Opportunity'}</text>
         `).join('')}
       </g>
     `;
@@ -165,9 +166,9 @@ export function mount(root) {
   function emptySvg() {
     return `
       <g transform="translate(356 292)">
-        <rect width="388" height="96" rx="22" fill="rgba(2,6,23,0.78)" stroke="rgba(148,163,184,0.24)" />
-        <text x="194" y="41" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="900">No matching risk regions</text>
-        <text x="194" y="66" text-anchor="middle" fill="#b8c1d6" font-size="13">Adjust filters or reset the view.</text>
+        <rect width="388" height="96" rx="22" fill="rgba(255,255,255,0.84)" stroke="rgba(38,64,216,0.18)" />
+        <text x="194" y="41" text-anchor="middle" fill="#05092d" font-size="17" font-weight="900">No matching risk regions</text>
+        <text x="194" y="66" text-anchor="middle" fill="#34435a" font-size="13">Adjust filters or reset the view.</text>
       </g>
     `;
   }
