@@ -186,6 +186,60 @@ function selectedItemFromState(data, state) {
   return null;
 }
 
+function createSidebarScrollIndicator(sidebar) {
+  if (!sidebar) {
+    return {
+      update() {},
+      destroy() {}
+    };
+  }
+
+  const trackInset = 14;
+  const minimumThumbHeight = 46;
+  let frame = 0;
+
+  const update = () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      const trackHeight = Math.max(0, sidebar.clientHeight - trackInset * 2);
+      const scrollRange = Math.max(0, sidebar.scrollHeight - sidebar.clientHeight);
+      const visibleRatio = sidebar.scrollHeight ? sidebar.clientHeight / sidebar.scrollHeight : 1;
+      const thumbHeight = scrollRange > 1
+        ? Math.max(minimumThumbHeight, Math.min(trackHeight, Math.round(trackHeight * visibleRatio)))
+        : Math.min(trackHeight, 84);
+      const thumbTravel = Math.max(0, trackHeight - thumbHeight);
+      const thumbY = trackInset + (scrollRange > 1 ? Math.round((sidebar.scrollTop / scrollRange) * thumbTravel) : 0);
+
+      sidebar.style.setProperty('--sidebar-scroll-thumb-y', `${thumbY}px`);
+      sidebar.style.setProperty('--sidebar-scroll-thumb-height', `${thumbHeight}px`);
+      sidebar.classList.toggle('has-overflow', scrollRange > 1);
+    });
+  };
+
+  sidebar.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+
+  let observer = null;
+  if ('ResizeObserver' in window) {
+    observer = new ResizeObserver(update);
+    observer.observe(sidebar);
+    Array.from(sidebar.children).forEach(child => observer.observe(child));
+  }
+
+  update();
+
+  return {
+    update,
+    destroy() {
+      if (frame) window.cancelAnimationFrame(frame);
+      sidebar.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      if (observer) observer.disconnect();
+    }
+  };
+}
+
 export function createMapExperience(root, config) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {
@@ -205,6 +259,7 @@ export function createMapExperience(root, config) {
   };
   let currentData = null;
   let cleanup = null;
+  let sidebarScroller = null;
   let timelineTimer = null;
 
   root.innerHTML = `
@@ -315,6 +370,7 @@ export function createMapExperience(root, config) {
     decisions: root.querySelector('.decision-grid'),
     stage: root.querySelector('.stage'),
     tooltip: root.querySelector('.tooltip'),
+    sidebar: root.querySelector('.control-sidebar'),
     panel: root.querySelector('.side-panel'),
     table: root.querySelector('.table-wrap')
   };
@@ -362,12 +418,14 @@ export function createMapExperience(root, config) {
     update
   };
 
+  sidebarScroller = createSidebarScrollIndicator(refs.sidebar);
   bindCommonControls(root, refs, state, api, config);
   if (config.init) cleanup = config.init(refs, state, api);
   update();
 
   return () => {
     stopTimeline();
+    if (sidebarScroller) sidebarScroller.destroy();
     if (cleanup) cleanup();
   };
 
@@ -393,6 +451,7 @@ export function createMapExperience(root, config) {
     bindDecisionTools(refs.decisions, currentData, state, api);
     bindDataActions(root, currentData, state, config);
     if (config.renderMap) config.renderMap(refs, currentData, state, api);
+    if (sidebarScroller) sidebarScroller.update();
   }
 
   function stopTimeline() {
