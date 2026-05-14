@@ -19,13 +19,13 @@ This project uses local sample data only. It does not use paid APIs, backend ser
 - Pause and reduced-motion controls.
 - JSON report export for the current view.
 - Local fake job data:
-  - 20 job locations.
-  - 12+ countries.
+  - 30 job locations.
+  - 20+ countries.
   - 8 job categories.
-  - 40 fake job records.
-  - 15 source-to-hiring flow routes.
-  - 8 regional demand/risk records.
-  - 8 hub records.
+  - 70 fake job records.
+  - 25 source-to-hiring flow routes.
+  - 15 regional demand/risk records.
+  - 14 hub records.
   - 4 timeline periods.
 
 ## Folder structure

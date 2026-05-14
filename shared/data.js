@@ -416,6 +416,206 @@ export const jobLocations = [
     urgency: 'Low',
     status: 'Pipeline building',
     insight: 'Cape Town is a useful remote operations and support market with stable candidate supply.'
+  },
+  {
+    id: 'loc-seattle',
+    city: 'Seattle',
+    country: 'United States',
+    lat: 47.6062,
+    lng: -122.3321,
+    totalJobs: 11,
+    openRoles: 26,
+    applicants: 540,
+    demandScore: 86,
+    supplyScore: 64,
+    averageSalary: 132000,
+    currency: 'USD',
+    hiringDifficulty: 'High',
+    trend: '+11%',
+    topCategory: 'Cybersecurity',
+    urgency: 'High',
+    status: 'Actively hiring',
+    insight: 'Seattle adds a high-skill security and data market with strong but competitive technical supply.'
+  },
+  {
+    id: 'loc-chicago',
+    city: 'Chicago',
+    country: 'United States',
+    lat: 41.8781,
+    lng: -87.6298,
+    totalJobs: 10,
+    openRoles: 23,
+    applicants: 620,
+    demandScore: 74,
+    supplyScore: 80,
+    averageSalary: 108000,
+    currency: 'USD',
+    hiringDifficulty: 'Medium',
+    trend: '+8%',
+    topCategory: 'Sales',
+    urgency: 'Medium',
+    status: 'Offer stage',
+    insight: 'Chicago strengthens commercial and support hiring with a healthy candidate pool.'
+  },
+  {
+    id: 'loc-vancouver',
+    city: 'Vancouver',
+    country: 'Canada',
+    lat: 49.2827,
+    lng: -123.1207,
+    totalJobs: 8,
+    openRoles: 18,
+    applicants: 470,
+    demandScore: 68,
+    supplyScore: 82,
+    averageSalary: 98000,
+    currency: 'CAD',
+    hiringDifficulty: 'Low',
+    trend: '+6%',
+    topCategory: 'Accessibility',
+    urgency: 'Low',
+    status: 'Pipeline building',
+    insight: 'Vancouver is a useful lower-pressure accessibility and design sourcing market.'
+  },
+  {
+    id: 'loc-stockholm',
+    city: 'Stockholm',
+    country: 'Sweden',
+    lat: 59.3293,
+    lng: 18.0686,
+    totalJobs: 9,
+    openRoles: 22,
+    applicants: 365,
+    demandScore: 81,
+    supplyScore: 62,
+    averageSalary: 820000,
+    currency: 'SEK',
+    hiringDifficulty: 'High',
+    trend: '+9%',
+    topCategory: 'Product Design',
+    urgency: 'High',
+    status: 'Offer stage',
+    insight: 'Stockholm adds senior product and mobile hiring pressure across the Nordics.'
+  },
+  {
+    id: 'loc-helsinki',
+    city: 'Helsinki',
+    country: 'Finland',
+    lat: 60.1699,
+    lng: 24.9384,
+    totalJobs: 7,
+    openRoles: 16,
+    applicants: 340,
+    demandScore: 70,
+    supplyScore: 77,
+    averageSalary: 68000,
+    currency: 'EUR',
+    hiringDifficulty: 'Medium',
+    trend: '+5%',
+    topCategory: 'Software Engineering',
+    urgency: 'Low',
+    status: 'Interviewing',
+    insight: 'Helsinki gives balanced engineering and analytics supply for distributed teams.'
+  },
+  {
+    id: 'loc-zurich',
+    city: 'Zurich',
+    country: 'Switzerland',
+    lat: 47.3769,
+    lng: 8.5417,
+    totalJobs: 9,
+    openRoles: 20,
+    applicants: 250,
+    demandScore: 89,
+    supplyScore: 48,
+    averageSalary: 158000,
+    currency: 'CHF',
+    hiringDifficulty: 'Critical',
+    trend: '+12%',
+    topCategory: 'Cybersecurity',
+    urgency: 'Critical',
+    status: 'Actively hiring',
+    insight: 'Zurich creates a critical security and enterprise sales pressure point with limited senior supply.'
+  },
+  {
+    id: 'loc-seoul',
+    city: 'Seoul',
+    country: 'South Korea',
+    lat: 37.5665,
+    lng: 126.978,
+    totalJobs: 10,
+    openRoles: 26,
+    applicants: 420,
+    demandScore: 84,
+    supplyScore: 61,
+    averageSalary: 92000000,
+    currency: 'KRW',
+    hiringDifficulty: 'High',
+    trend: '+10%',
+    topCategory: 'Data Analytics',
+    urgency: 'High',
+    status: 'Offer stage',
+    insight: 'Seoul adds APAC data and localization demand with selective candidate availability.'
+  },
+  {
+    id: 'loc-dubai',
+    city: 'Dubai',
+    country: 'United Arab Emirates',
+    lat: 25.2048,
+    lng: 55.2708,
+    totalJobs: 8,
+    openRoles: 21,
+    applicants: 385,
+    demandScore: 78,
+    supplyScore: 67,
+    averageSalary: 390000,
+    currency: 'AED',
+    hiringDifficulty: 'Medium',
+    trend: '+9%',
+    topCategory: 'Operations',
+    urgency: 'Medium',
+    status: 'Interviewing',
+    insight: 'Dubai adds regional operations and partnerships demand for cross-market hiring.'
+  },
+  {
+    id: 'loc-nairobi',
+    city: 'Nairobi',
+    country: 'Kenya',
+    lat: -1.2921,
+    lng: 36.8219,
+    totalJobs: 7,
+    openRoles: 17,
+    applicants: 510,
+    demandScore: 65,
+    supplyScore: 86,
+    averageSalary: 4700000,
+    currency: 'KES',
+    hiringDifficulty: 'Low',
+    trend: '+7%',
+    topCategory: 'Customer Support',
+    urgency: 'Low',
+    status: 'Pipeline building',
+    insight: 'Nairobi strengthens low-pressure remote support and operations sourcing.'
+  },
+  {
+    id: 'loc-buenos-aires',
+    city: 'Buenos Aires',
+    country: 'Argentina',
+    lat: -34.6037,
+    lng: -58.3816,
+    totalJobs: 8,
+    openRoles: 19,
+    applicants: 560,
+    demandScore: 67,
+    supplyScore: 85,
+    averageSalary: 25000000,
+    currency: 'ARS',
+    hiringDifficulty: 'Low',
+    trend: '+8%',
+    topCategory: 'Software Engineering',
+    urgency: 'Low',
+    status: 'Pipeline building',
+    insight: 'Buenos Aires adds remote engineering, design, and revenue support with strong applicant supply.'
   }
 ];
 
@@ -459,7 +659,37 @@ const jobPairs = [
   ['tok-design-037', 'loc-tokyo', 'Localization Product Designer', 'KyotoLoop', 'Product Design', 'Senior', 'Full-time', 9800000, 13200000, 'JPY', 33, 2, 78, 51, 'High', 'Medium', 'Hybrid', '2026-05-01', '2026-06-13', 'Pipeline building', '+5%', 'Localized product design hiring needs Japanese-language portfolio review.'],
   ['tok-support-038', 'loc-tokyo', 'Technical Customer Advocate', 'BridgeDesk', 'Customer Support', 'Mid', 'Full-time', 7600000, 9800000, 'JPY', 51, 3, 73, 58, 'Medium', 'Medium', 'Hybrid', '2026-04-18', '2026-05-31', 'Interviewing', '+3%', 'Technical support roles require local language screening and measured outreach.'],
   ['cpt-ops-039', 'loc-cape-town', 'Remote Operations Coordinator', 'CapeWorks', 'Operations', 'Mid', 'Full-time', 780000, 1020000, 'ZAR', 76, 4, 63, 82, 'Low', 'Low', 'Remote', '2026-04-27', '2026-06-10', 'Pipeline building', '+7%', 'Cape Town gives strong remote operations coverage with stable applicant flow.'],
-  ['cpt-data-040', 'loc-cape-town', 'Support Data Analyst', 'TableView Analytics', 'Data Analytics', 'Associate', 'Full-time', 720000, 940000, 'ZAR', 69, 2, 65, 80, 'Low', 'Medium', 'Remote', '2026-04-20', '2026-06-02', 'Interviewing', '+6%', 'Associate analytics roles are well suited to remote-first hiring.']
+  ['cpt-data-040', 'loc-cape-town', 'Support Data Analyst', 'TableView Analytics', 'Data Analytics', 'Associate', 'Full-time', 720000, 940000, 'ZAR', 69, 2, 65, 80, 'Low', 'Medium', 'Remote', '2026-04-20', '2026-06-02', 'Interviewing', '+6%', 'Associate analytics roles are well suited to remote-first hiring.'],
+  ['sea-cyber-041', 'loc-seattle', 'Security Automation Engineer', 'Cascade Secure', 'Cybersecurity', 'Senior', 'Full-time', 132000, 168000, 'USD', 56, 3, 87, 61, 'High', 'High', 'Hybrid', '2026-05-07', '2026-06-18', 'Actively hiring', '+12%', 'Security automation demand is high and needs strong cloud operations sourcing.'],
+  ['sea-data-042', 'loc-seattle', 'Product Data Scientist', 'NorthSound AI', 'Data Analytics', 'Mid', 'Full-time', 118000, 148000, 'USD', 74, 3, 82, 68, 'Medium', 'High', 'Remote', '2026-04-28', '2026-06-11', 'Interviewing', '+9%', 'Remote-friendly data science roles broaden candidate reach beyond Seattle.'],
+  ['sea-ops-043', 'loc-seattle', 'Data Center Operations Specialist', 'CloudYard', 'Operations', 'Associate', 'Full-time', 72000, 92000, 'USD', 88, 4, 76, 73, 'Medium', 'Medium', 'On-site', '2026-04-22', '2026-06-02', 'Offer stage', '+6%', 'On-site operations roles have enough supply when shift expectations are clear.'],
+  ['chi-sales-044', 'loc-chicago', 'Commercial Account Manager', 'Lakefront Revenue', 'Sales', 'Mid', 'Full-time', 96000, 126000, 'USD', 112, 4, 73, 82, 'Low', 'Medium', 'Hybrid', '2026-05-06', '2026-06-17', 'Offer stage', '+8%', 'Chicago commercial roles are converting well with balanced supply.'],
+  ['chi-support-045', 'loc-chicago', 'Support Quality Analyst', 'ClearDesk', 'Customer Support', 'Associate', 'Full-time', 62000, 78000, 'USD', 130, 3, 68, 84, 'Low', 'Low', 'Remote', '2026-04-18', '2026-05-29', 'Pipeline building', '+5%', 'Associate support quality roles receive healthy remote applicant volume.'],
+  ['chi-a11y-046', 'loc-chicago', 'Accessibility Content Specialist', 'Readable Systems', 'Accessibility', 'Associate', 'Contract', 68000, 90000, 'USD', 72, 2, 70, 76, 'Medium', 'Medium', 'Remote', '2026-04-25', '2026-06-08', 'Interviewing', '+6%', 'Accessibility content hiring is steady and useful for early-career pipelines.'],
+  ['van-a11y-047', 'loc-vancouver', 'Inclusive Design Researcher', 'Harbor Access', 'Accessibility', 'Senior', 'Full-time', 104000, 132000, 'CAD', 66, 2, 72, 83, 'Low', 'Low', 'Remote', '2026-05-01', '2026-06-12', 'Pipeline building', '+7%', 'Vancouver provides accessible design research supply with low market pressure.'],
+  ['van-design-048', 'loc-vancouver', 'Product Designer', 'Rainline Studio', 'Product Design', 'Associate', 'Full-time', 82000, 108000, 'CAD', 94, 3, 74, 80, 'Medium', 'Medium', 'Hybrid', '2026-04-24', '2026-06-05', 'Interviewing', '+6%', 'Associate product design hiring has a useful portfolio pipeline.'],
+  ['van-support-049', 'loc-vancouver', 'Customer Enablement Specialist', 'CedarLoop', 'Customer Support', 'Mid', 'Full-time', 74000, 92000, 'CAD', 118, 4, 66, 86, 'Low', 'Low', 'Remote', '2026-04-20', '2026-06-01', 'Offer stage', '+5%', 'Customer enablement roles show strong supply and fast offer readiness.'],
+  ['sto-design-050', 'loc-stockholm', 'Design Operations Lead', 'NordicFlow', 'Product Design', 'Lead', 'Full-time', 780000, 980000, 'SEK', 47, 2, 82, 64, 'High', 'High', 'Hybrid', '2026-05-03', '2026-06-14', 'Offer stage', '+10%', 'Design operations demand is increasing as product teams standardize systems.'],
+  ['sto-eng-051', 'loc-stockholm', 'Senior Mobile Engineer', 'FjordApps', 'Software Engineering', 'Senior', 'Full-time', 820000, 1050000, 'SEK', 52, 3, 84, 66, 'High', 'High', 'Hybrid', '2026-04-29', '2026-06-09', 'Actively hiring', '+9%', 'Mobile hiring is competitive and benefits from Nordic source-market coverage.'],
+  ['sto-a11y-052', 'loc-stockholm', 'Accessibility Program Coordinator', 'AccessNorth', 'Accessibility', 'Associate', 'Full-time', 520000, 660000, 'SEK', 69, 2, 76, 74, 'Medium', 'Medium', 'Remote', '2026-04-17', '2026-05-31', 'Interviewing', '+6%', 'Associate accessibility coordination roles add useful program capacity.'],
+  ['hel-eng-053', 'loc-helsinki', 'Backend Engineer', 'SisuCloud', 'Software Engineering', 'Mid', 'Full-time', 62000, 82000, 'EUR', 76, 3, 73, 79, 'Medium', 'Low', 'Remote', '2026-04-21', '2026-06-03', 'Interviewing', '+5%', 'Helsinki has balanced backend hiring with remote-friendly reach.'],
+  ['hel-data-054', 'loc-helsinki', 'Analytics Engineer', 'NorthMetrics', 'Data Analytics', 'Associate', 'Full-time', 56000, 72000, 'EUR', 92, 2, 70, 82, 'Low', 'Low', 'Hybrid', '2026-04-16', '2026-05-30', 'Pipeline building', '+4%', 'Associate analytics roles add depth to low-pressure source markets.'],
+  ['hel-ops-055', 'loc-helsinki', 'Site Reliability Operations Specialist', 'ArcticOps', 'Operations', 'Mid', 'Full-time', 60000, 78000, 'EUR', 58, 2, 75, 74, 'Medium', 'Medium', 'On-site', '2026-05-02', '2026-06-10', 'Offer stage', '+5%', 'On-site operations hiring is manageable with precise reliability requirements.'],
+  ['zur-cyber-056', 'loc-zurich', 'Identity Security Principal', 'AlpineTrust', 'Cybersecurity', 'Principal', 'Full-time', 150000, 195000, 'CHF', 24, 2, 92, 42, 'Critical', 'Critical', 'Hybrid', '2026-05-06', '2026-06-16', 'Actively hiring', '+15%', 'Identity security hiring is a critical senior-market pressure point.'],
+  ['zur-sales-057', 'loc-zurich', 'Enterprise Account Director', 'Helvetic Systems', 'Sales', 'Lead', 'Full-time', 138000, 180000, 'CHF', 31, 2, 87, 50, 'Critical', 'Critical', 'On-site', '2026-04-26', '2026-06-06', 'Interviewing', '+11%', 'Enterprise account leadership is difficult because the local candidate pool is narrow.'],
+  ['zur-data-058', 'loc-zurich', 'Risk Analytics Lead', 'CapitalGrid', 'Data Analytics', 'Lead', 'Full-time', 136000, 174000, 'CHF', 39, 3, 86, 55, 'High', 'High', 'Hybrid', '2026-04-22', '2026-06-04', 'Actively hiring', '+10%', 'Risk analytics roles need banking-domain sourcing and fast calibration.'],
+  ['seo-data-059', 'loc-seoul', 'AI Product Analyst', 'HanRiver Labs', 'Data Analytics', 'Senior', 'Full-time', 88000000, 112000000, 'KRW', 58, 3, 85, 62, 'High', 'High', 'Hybrid', '2026-05-01', '2026-06-13', 'Offer stage', '+11%', 'AI product analysis demand is strong and localized domain context matters.'],
+  ['seo-design-060', 'loc-seoul', 'Product Localization Designer', 'PixelHangul', 'Product Design', 'Mid', 'Full-time', 72000000, 94000000, 'KRW', 64, 2, 79, 66, 'Medium', 'Medium', 'Hybrid', '2026-04-23', '2026-06-05', 'Pipeline building', '+8%', 'Localization design roles benefit from bilingual portfolio review.'],
+  ['seo-cyber-061', 'loc-seoul', 'Security Operations Engineer', 'ShieldHan', 'Cybersecurity', 'Mid', 'Full-time', 82000000, 104000000, 'KRW', 49, 3, 83, 58, 'High', 'High', 'On-site', '2026-04-30', '2026-06-12', 'Actively hiring', '+10%', 'Security operations roles are competitive when on-site coverage is required.'],
+  ['dubai-ops-062', 'loc-dubai', 'Regional Operations Lead', 'GulfOps', 'Operations', 'Lead', 'Full-time', 360000, 480000, 'AED', 45, 3, 80, 66, 'Medium', 'High', 'On-site', '2026-05-04', '2026-06-14', 'Interviewing', '+9%', 'Regional operations leadership needs cross-market stakeholder experience.'],
+  ['dubai-sales-063', 'loc-dubai', 'Strategic Partnerships Manager', 'DesertBridge', 'Sales', 'Senior', 'Full-time', 390000, 520000, 'AED', 52, 2, 78, 70, 'Medium', 'Medium', 'Hybrid', '2026-04-28', '2026-06-08', 'Offer stage', '+8%', 'Partnership roles show steady supply when regional travel is clear.'],
+  ['dubai-support-064', 'loc-dubai', 'Customer Escalations Manager', 'SupportMajlis', 'Customer Support', 'Lead', 'Full-time', 300000, 390000, 'AED', 61, 3, 74, 72, 'Medium', 'Medium', 'Hybrid', '2026-04-19', '2026-06-01', 'Pipeline building', '+6%', 'Escalation management roles benefit from multilingual support pipelines.'],
+  ['nai-support-065', 'loc-nairobi', 'Customer Support Trainer', 'Savanna Desk', 'Customer Support', 'Associate', 'Full-time', 3600000, 4800000, 'KES', 126, 4, 63, 88, 'Low', 'Low', 'Remote', '2026-04-24', '2026-06-05', 'Pipeline building', '+7%', 'Remote support training roles have strong supply and fast screening potential.'],
+  ['nai-ops-066', 'loc-nairobi', 'Remote Workforce Coordinator', 'UmojaOps', 'Operations', 'Associate', 'Full-time', 4200000, 5400000, 'KES', 98, 3, 65, 84, 'Low', 'Low', 'Remote', '2026-04-18', '2026-05-30', 'Interviewing', '+6%', 'Nairobi is a useful low-pressure remote operations source market.'],
+  ['nai-data-067', 'loc-nairobi', 'Reporting Analyst', 'Acacia Insights', 'Data Analytics', 'Associate', 'Full-time', 4500000, 5900000, 'KES', 84, 2, 67, 82, 'Low', 'Medium', 'Remote', '2026-05-02', '2026-06-11', 'Offer stage', '+7%', 'Associate reporting roles give the funnel more low-difficulty analytics matches.'],
+  ['bue-eng-068', 'loc-buenos-aires', 'Front-End Accessibility Engineer', 'RioPixel', 'Software Engineering', 'Mid', 'Full-time', 22000000, 30000000, 'ARS', 91, 4, 69, 86, 'Low', 'Medium', 'Remote', '2026-04-27', '2026-06-09', 'Pipeline building', '+8%', 'Remote front-end supply is strong and supports accessibility-adjacent hiring.'],
+  ['bue-sales-069', 'loc-buenos-aires', 'LATAM Revenue Specialist', 'PampaRevenue', 'Sales', 'Associate', 'Full-time', 18000000, 24000000, 'ARS', 104, 3, 66, 88, 'Low', 'Low', 'Remote', '2026-04-20', '2026-06-03', 'Interviewing', '+7%', 'Associate revenue roles add strong low-urgency sales coverage.'],
+  ['bue-design-070', 'loc-buenos-aires', 'UX Designer', 'Plata Studio', 'Product Design', 'Mid', 'Full-time', 20000000, 28000000, 'ARS', 77, 2, 68, 82, 'Low', 'Medium', 'Remote', '2026-05-03', '2026-06-12', 'Offer stage', '+8%', 'Remote UX roles receive strong applicant volume and improve design filter coverage.']
 ];
 
 const locationById = new Map(jobLocations.map(location => [location.id, location]));
@@ -512,7 +742,17 @@ export const flowRoutes = [
   { id: 'flow-singapore-sydney', fromLocationId: 'loc-singapore', toLocationId: 'loc-sydney', category: 'Operations', volume: 73, conversionRate: 18, trend: '+4%', status: 'Stable', insight: 'Singapore operations candidates help cover APAC leadership demand.' },
   { id: 'flow-tokyo-singapore', fromLocationId: 'loc-tokyo', toLocationId: 'loc-singapore', category: 'Product Design', volume: 58, conversionRate: 13, trend: '+3%', status: 'Watching', insight: 'Tokyo product candidates are selective but valuable for localized APAC teams.' },
   { id: 'flow-cape-town-sydney', fromLocationId: 'loc-cape-town', toLocationId: 'loc-sydney', category: 'Operations', volume: 94, conversionRate: 23, trend: '+8%', status: 'Growing', insight: 'Cape Town remote operations candidates can offset Sydney cost pressure.' },
-  { id: 'flow-dublin-london', fromLocationId: 'loc-dublin', toLocationId: 'loc-london', category: 'Cybersecurity', volume: 67, conversionRate: 12, trend: '-2%', status: 'Cooling', insight: 'Dublin-to-London movement is slowing as Dublin security demand increases.' }
+  { id: 'flow-dublin-london', fromLocationId: 'loc-dublin', toLocationId: 'loc-london', category: 'Cybersecurity', volume: 67, conversionRate: 12, trend: '-2%', status: 'Cooling', insight: 'Dublin-to-London movement is slowing as Dublin security demand increases.' },
+  { id: 'flow-vancouver-seattle', fromLocationId: 'loc-vancouver', toLocationId: 'loc-seattle', category: 'Accessibility', volume: 84, conversionRate: 24, trend: '+9%', status: 'Growing', insight: 'Vancouver accessibility and inclusive design candidates are a strong Seattle source.' },
+  { id: 'flow-seattle-zurich', fromLocationId: 'loc-seattle', toLocationId: 'loc-zurich', category: 'Cybersecurity', volume: 54, conversionRate: 11, trend: '+6%', status: 'Watching', insight: 'Seattle security candidates are selective but useful for Zurich principal roles.' },
+  { id: 'flow-chicago-new-york', fromLocationId: 'loc-chicago', toLocationId: 'loc-new-york', category: 'Sales', volume: 101, conversionRate: 26, trend: '+10%', status: 'Growing', insight: 'Chicago commercial candidates are converting well for New York account roles.' },
+  { id: 'flow-buenos-aires-austin', fromLocationId: 'loc-buenos-aires', toLocationId: 'loc-austin', category: 'Software Engineering', volume: 118, conversionRate: 27, trend: '+13%', status: 'Growing', insight: 'Buenos Aires front-end engineers expand Austin remote-friendly sourcing.' },
+  { id: 'flow-nairobi-london', fromLocationId: 'loc-nairobi', toLocationId: 'loc-london', category: 'Customer Support', volume: 132, conversionRate: 30, trend: '+12%', status: 'Growing', insight: 'Nairobi support candidates add scalable coverage for London operations teams.' },
+  { id: 'flow-helsinki-stockholm', fromLocationId: 'loc-helsinki', toLocationId: 'loc-stockholm', category: 'Software Engineering', volume: 66, conversionRate: 20, trend: '+5%', status: 'Stable', insight: 'Helsinki engineering supply supports Stockholm mobile and backend hiring.' },
+  { id: 'flow-stockholm-berlin', fromLocationId: 'loc-stockholm', toLocationId: 'loc-berlin', category: 'Product Design', volume: 72, conversionRate: 18, trend: '+7%', status: 'Stable', insight: 'Stockholm product designers are relevant for Berlin design systems demand.' },
+  { id: 'flow-seoul-singapore', fromLocationId: 'loc-seoul', toLocationId: 'loc-singapore', category: 'Data Analytics', volume: 90, conversionRate: 17, trend: '+8%', status: 'Growing', insight: 'Seoul analytics talent strengthens APAC data hiring into Singapore.' },
+  { id: 'flow-dubai-sydney', fromLocationId: 'loc-dubai', toLocationId: 'loc-sydney', category: 'Operations', volume: 63, conversionRate: 16, trend: '+4%', status: 'Watching', insight: 'Dubai operations candidates add regional leadership coverage for Sydney.' },
+  { id: 'flow-zurich-dublin', fromLocationId: 'loc-zurich', toLocationId: 'loc-dublin', category: 'Cybersecurity', volume: 45, conversionRate: 10, trend: '+3%', status: 'Watching', insight: 'Zurich security candidates are low-volume but relevant for Dublin specialist hiring.' }
 ].map(route => {
   const from = locationById.get(route.fromLocationId);
   const to = locationById.get(route.toLocationId);
@@ -537,7 +777,14 @@ export const regionalDemand = [
   { id: 'risk-sg-singapore', locationId: 'loc-singapore', city: 'Singapore', country: 'Singapore', lat: 1.3521, lng: 103.8198, demandScore: 85, supplyScore: 58, difficulty: 'High', openRoles: 25, applicants: 390, severity: 'Attention needed', trend: '+12%', reason: 'APAC security leadership supply is limited.' },
   { id: 'risk-in-bengaluru', locationId: 'loc-bengaluru', city: 'Bengaluru', country: 'India', lat: 12.9716, lng: 77.5946, demandScore: 83, supplyScore: 92, difficulty: 'Medium', openRoles: 39, applicants: 1420, severity: 'Healthy supply', trend: '+15%', reason: 'Supply is deep but competition for principal engineers is fast-moving.' },
   { id: 'risk-es-madrid', locationId: 'loc-madrid', city: 'Madrid', country: 'Spain', lat: 40.4168, lng: -3.7038, demandScore: 72, supplyScore: 74, difficulty: 'Medium', openRoles: 22, applicants: 560, severity: 'Balanced', trend: '+5%', reason: 'Analyst supply is broadly aligned with current demand.' },
-  { id: 'risk-za-cape-town', locationId: 'loc-cape-town', city: 'Cape Town', country: 'South Africa', lat: -33.9249, lng: 18.4241, demandScore: 64, supplyScore: 79, difficulty: 'Low', openRoles: 16, applicants: 450, severity: 'Opportunity', trend: '+7%', reason: 'Remote operations supply is strong relative to current openings.' }
+  { id: 'risk-za-cape-town', locationId: 'loc-cape-town', city: 'Cape Town', country: 'South Africa', lat: -33.9249, lng: 18.4241, demandScore: 64, supplyScore: 79, difficulty: 'Low', openRoles: 16, applicants: 450, severity: 'Opportunity', trend: '+7%', reason: 'Remote operations supply is strong relative to current openings.' },
+  { id: 'risk-us-seattle', locationId: 'loc-seattle', city: 'Seattle', country: 'United States', lat: 47.6062, lng: -122.3321, demandScore: 86, supplyScore: 64, difficulty: 'High', openRoles: 26, applicants: 540, severity: 'Attention needed', trend: '+11%', reason: 'Security automation demand is above local senior candidate availability.' },
+  { id: 'risk-ch-zurich', locationId: 'loc-zurich', city: 'Zurich', country: 'Switzerland', lat: 47.3769, lng: 8.5417, demandScore: 89, supplyScore: 48, difficulty: 'Critical', openRoles: 20, applicants: 250, severity: 'Critical shortage', trend: '+12%', reason: 'Identity security and enterprise sales leadership have a narrow senior pool.' },
+  { id: 'risk-ca-vancouver', locationId: 'loc-vancouver', city: 'Vancouver', country: 'Canada', lat: 49.2827, lng: -123.1207, demandScore: 68, supplyScore: 82, difficulty: 'Low', openRoles: 18, applicants: 470, severity: 'Opportunity', trend: '+6%', reason: 'Accessible design supply is stronger than current demand.' },
+  { id: 'risk-kr-seoul', locationId: 'loc-seoul', city: 'Seoul', country: 'South Korea', lat: 37.5665, lng: 126.978, demandScore: 84, supplyScore: 61, difficulty: 'High', openRoles: 26, applicants: 420, severity: 'Attention needed', trend: '+10%', reason: 'APAC analytics and security roles require local language and domain screening.' },
+  { id: 'risk-ae-dubai', locationId: 'loc-dubai', city: 'Dubai', country: 'United Arab Emirates', lat: 25.2048, lng: 55.2708, demandScore: 78, supplyScore: 67, difficulty: 'Medium', openRoles: 21, applicants: 385, severity: 'Balanced watch', trend: '+9%', reason: 'Regional operations hiring is steady but leadership profiles need careful matching.' },
+  { id: 'risk-ke-nairobi', locationId: 'loc-nairobi', city: 'Nairobi', country: 'Kenya', lat: -1.2921, lng: 36.8219, demandScore: 65, supplyScore: 86, difficulty: 'Low', openRoles: 17, applicants: 510, severity: 'Opportunity', trend: '+7%', reason: 'Remote support and operations supply is strong relative to current demand.' },
+  { id: 'risk-se-stockholm', locationId: 'loc-stockholm', city: 'Stockholm', country: 'Sweden', lat: 59.3293, lng: 18.0686, demandScore: 81, supplyScore: 62, difficulty: 'High', openRoles: 22, applicants: 365, severity: 'Attention needed', trend: '+9%', reason: 'Product and mobile hiring is rising faster than senior local supply.' }
 ];
 
 export const hubs = [
@@ -548,7 +795,13 @@ export const hubs = [
   { id: 'hub-austin', locationId: 'loc-austin', city: 'Austin', country: 'United States', lat: 30.2672, lng: -97.7431, hubType: 'Talent hub', connectedCities: ['New York', 'Mexico City', 'Toronto'], activeRoles: 33, candidatePool: 620, reliabilityScore: 91, status: 'Growth hub', insight: 'Austin is a reliable engineering and product expansion market.' },
   { id: 'hub-bengaluru', locationId: 'loc-bengaluru', city: 'Bengaluru', country: 'India', lat: 12.9716, lng: 77.5946, hubType: 'Talent hub', connectedCities: ['Singapore', 'Berlin', 'Sydney'], activeRoles: 39, candidatePool: 1420, reliabilityScore: 95, status: 'Deep pool', insight: 'Bengaluru provides the deepest engineering and security candidate supply.' },
   { id: 'hub-singapore', locationId: 'loc-singapore', city: 'Singapore', country: 'Singapore', lat: 1.3521, lng: 103.8198, hubType: 'Hiring hub', connectedCities: ['Bengaluru', 'Tokyo', 'Sydney'], activeRoles: 25, candidatePool: 390, reliabilityScore: 87, status: 'Strategic hub', insight: 'Singapore anchors APAC security and partner sales hiring.' },
-  { id: 'hub-cape-town', locationId: 'loc-cape-town', city: 'Cape Town', country: 'South Africa', lat: -33.9249, lng: 18.4241, hubType: 'Remote hub', connectedCities: ['Sydney', 'London', 'Amsterdam'], activeRoles: 16, candidatePool: 450, reliabilityScore: 88, status: 'Remote-ready', insight: 'Cape Town is useful for distributed operations and support coverage.' }
+  { id: 'hub-cape-town', locationId: 'loc-cape-town', city: 'Cape Town', country: 'South Africa', lat: -33.9249, lng: 18.4241, hubType: 'Remote hub', connectedCities: ['Sydney', 'London', 'Amsterdam'], activeRoles: 16, candidatePool: 450, reliabilityScore: 88, status: 'Remote-ready', insight: 'Cape Town is useful for distributed operations and support coverage.' },
+  { id: 'hub-seattle', locationId: 'loc-seattle', city: 'Seattle', country: 'United States', lat: 47.6062, lng: -122.3321, hubType: 'Talent hub', connectedCities: ['Vancouver', 'Chicago', 'New York', 'Austin'], activeRoles: 26, candidatePool: 540, reliabilityScore: 89, status: 'Specialist pool', insight: 'Seattle adds security automation and product data talent for North American hiring.' },
+  { id: 'hub-zurich', locationId: 'loc-zurich', city: 'Zurich', country: 'Switzerland', lat: 47.3769, lng: 8.5417, hubType: 'High-demand hub', connectedCities: ['Dublin', 'Berlin', 'London', 'Stockholm'], activeRoles: 20, candidatePool: 250, reliabilityScore: 78, status: 'Constrained hub', insight: 'Zurich is a high-value but constrained hiring market for senior security and enterprise roles.' },
+  { id: 'hub-dubai', locationId: 'loc-dubai', city: 'Dubai', country: 'United Arab Emirates', lat: 25.2048, lng: 55.2708, hubType: 'Hiring hub', connectedCities: ['Singapore', 'Sydney', 'Nairobi', 'London'], activeRoles: 21, candidatePool: 385, reliabilityScore: 85, status: 'Regional hub', insight: 'Dubai connects regional operations, support, and partnerships hiring across EMEA and APAC.' },
+  { id: 'hub-nairobi', locationId: 'loc-nairobi', city: 'Nairobi', country: 'Kenya', lat: -1.2921, lng: 36.8219, hubType: 'Remote hub', connectedCities: ['London', 'Dubai', 'Cape Town', 'Amsterdam'], activeRoles: 17, candidatePool: 510, reliabilityScore: 90, status: 'Remote-ready', insight: 'Nairobi is a strong remote support and operations source market.' },
+  { id: 'hub-seoul', locationId: 'loc-seoul', city: 'Seoul', country: 'South Korea', lat: 37.5665, lng: 126.978, hubType: 'Talent hub', connectedCities: ['Singapore', 'Tokyo', 'Sydney'], activeRoles: 26, candidatePool: 420, reliabilityScore: 86, status: 'APAC pool', insight: 'Seoul adds localized analytics, security, and design supply for APAC teams.' },
+  { id: 'hub-vancouver', locationId: 'loc-vancouver', city: 'Vancouver', country: 'Canada', lat: 49.2827, lng: -123.1207, hubType: 'Remote hub', connectedCities: ['Seattle', 'Austin', 'Toronto'], activeRoles: 18, candidatePool: 470, reliabilityScore: 88, status: 'Flexible hub', insight: 'Vancouver provides remote-friendly accessibility, design, and customer enablement supply.' }
 ];
 
 export const timelinePeriods = [
@@ -560,7 +813,10 @@ export const timelinePeriods = [
       'loc-new-york': { demandDelta: 2, supplyDelta: 0, roleDelta: 3, applicantDelta: 34, trend: '+10%' },
       'loc-london': { demandDelta: 1, supplyDelta: 1, roleDelta: 2, applicantDelta: 22, trend: '+8%' },
       'loc-berlin': { demandDelta: 0, supplyDelta: 2, roleDelta: 1, applicantDelta: 18, trend: '+6%' },
-      'loc-bengaluru': { demandDelta: 2, supplyDelta: 3, roleDelta: 4, applicantDelta: 120, trend: '+11%' }
+      'loc-bengaluru': { demandDelta: 2, supplyDelta: 3, roleDelta: 4, applicantDelta: 120, trend: '+11%' },
+      'loc-seattle': { demandDelta: 2, supplyDelta: 1, roleDelta: 2, applicantDelta: 28, trend: '+9%' },
+      'loc-chicago': { demandDelta: 1, supplyDelta: 3, roleDelta: 2, applicantDelta: 46, trend: '+6%' },
+      'loc-vancouver': { demandDelta: 1, supplyDelta: 3, roleDelta: 1, applicantDelta: 30, trend: '+5%' }
     }
   },
   {
@@ -571,7 +827,10 @@ export const timelinePeriods = [
       'loc-london': { demandDelta: 5, supplyDelta: -2, roleDelta: 7, applicantDelta: 50, trend: '+14%' },
       'loc-dublin': { demandDelta: 4, supplyDelta: -3, roleDelta: 5, applicantDelta: 20, trend: '+12%' },
       'loc-singapore': { demandDelta: 4, supplyDelta: -1, roleDelta: 4, applicantDelta: 28, trend: '+12%' },
-      'loc-lisbon': { demandDelta: 3, supplyDelta: 4, roleDelta: 3, applicantDelta: 64, trend: '+11%' }
+      'loc-lisbon': { demandDelta: 3, supplyDelta: 4, roleDelta: 3, applicantDelta: 64, trend: '+11%' },
+      'loc-zurich': { demandDelta: 5, supplyDelta: -2, roleDelta: 3, applicantDelta: 12, trend: '+12%' },
+      'loc-stockholm': { demandDelta: 3, supplyDelta: 0, roleDelta: 2, applicantDelta: 18, trend: '+9%' },
+      'loc-seoul': { demandDelta: 4, supplyDelta: 0, roleDelta: 3, applicantDelta: 26, trend: '+10%' }
     }
   },
   {
@@ -582,7 +841,10 @@ export const timelinePeriods = [
       'loc-cape-town': { demandDelta: 5, supplyDelta: 5, roleDelta: 5, applicantDelta: 82, trend: '+13%' },
       'loc-warsaw': { demandDelta: 4, supplyDelta: 3, roleDelta: 4, applicantDelta: 54, trend: '+12%' },
       'loc-mexico-city': { demandDelta: 3, supplyDelta: 4, roleDelta: 4, applicantDelta: 69, trend: '+11%' },
-      'loc-sydney': { demandDelta: 2, supplyDelta: -1, roleDelta: 2, applicantDelta: 12, trend: '+7%' }
+      'loc-sydney': { demandDelta: 2, supplyDelta: -1, roleDelta: 2, applicantDelta: 12, trend: '+7%' },
+      'loc-nairobi': { demandDelta: 4, supplyDelta: 5, roleDelta: 4, applicantDelta: 72, trend: '+9%' },
+      'loc-dubai': { demandDelta: 3, supplyDelta: 1, roleDelta: 3, applicantDelta: 24, trend: '+9%' },
+      'loc-buenos-aires': { demandDelta: 3, supplyDelta: 5, roleDelta: 4, applicantDelta: 80, trend: '+10%' }
     }
   },
   {
@@ -593,7 +855,10 @@ export const timelinePeriods = [
       'loc-new-york': { demandDelta: 6, supplyDelta: -2, roleDelta: 8, applicantDelta: 60, trend: '+16%' },
       'loc-austin': { demandDelta: 5, supplyDelta: 1, roleDelta: 5, applicantDelta: 78, trend: '+13%' },
       'loc-amsterdam': { demandDelta: 3, supplyDelta: 3, roleDelta: 4, applicantDelta: 42, trend: '+10%' },
-      'loc-bengaluru': { demandDelta: 4, supplyDelta: 4, roleDelta: 6, applicantDelta: 140, trend: '+15%' }
+      'loc-bengaluru': { demandDelta: 4, supplyDelta: 4, roleDelta: 6, applicantDelta: 140, trend: '+15%' },
+      'loc-seattle': { demandDelta: 5, supplyDelta: 0, roleDelta: 4, applicantDelta: 34, trend: '+11%' },
+      'loc-zurich': { demandDelta: 6, supplyDelta: -2, roleDelta: 4, applicantDelta: 14, trend: '+13%' },
+      'loc-seoul': { demandDelta: 4, supplyDelta: 1, roleDelta: 4, applicantDelta: 38, trend: '+12%' }
     }
   }
 ];
