@@ -111,12 +111,12 @@ select:focus-visible,
 .control-card {
   position: relative;
   overflow: hidden;
-  min-height: 360px;
+  min-height: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
-  gap: 32px;
+  grid-template-columns: 1fr;
+  gap: 16px;
   align-items: start;
-  padding: 42px 48px 34px;
+  padding: 26px;
   border-radius: var(--radius);
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.86), rgba(222, 235, 255, 0.78)),
@@ -125,7 +125,6 @@ select:focus-visible,
   box-shadow: var(--shadow);
 }
 
-.control-card::before,
 .experience-frame::before {
   content: "";
   position: absolute;
@@ -134,12 +133,6 @@ select:focus-visible,
   background:
     linear-gradient(90deg, transparent calc(74% - 1px), rgba(255, 255, 255, 0.72) calc(74% - 1px), rgba(255, 255, 255, 0.72) 74%, transparent 74%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0 1px, transparent 1px);
-}
-
-.selector-copy {
-  min-width: 0;
-  align-self: center;
-  padding: 28px 0 24px;
 }
 
 .eyebrow,
@@ -152,24 +145,6 @@ select:focus-visible,
   font-weight: 850;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-
-.selector-copy h1 {
-  max-width: 850px;
-  margin: 12px 0 18px;
-  color: var(--text);
-  font-size: clamp(4rem, 8vw, 8.6rem);
-  font-weight: 400;
-  line-height: 0.88;
-  letter-spacing: 0;
-}
-
-.selector-copy p:not(.eyebrow) {
-  max-width: 740px;
-  margin: 0;
-  color: #16223a;
-  font-size: 1.05rem;
-  line-height: 1.55;
 }
 
 .selector-control {
@@ -1021,9 +996,6 @@ input[type="range"] {
     min-height: auto;
   }
 
-  .selector-copy h1 {
-    font-size: clamp(3.6rem, 11vw, 6.5rem);
-  }
 }
 
 @media (max-width: 1120px) {
@@ -1062,14 +1034,6 @@ input[type="range"] {
   .experience,
   .control-sidebar {
     padding: 14px;
-  }
-
-  .selector-copy {
-    padding: 10px 0;
-  }
-
-  .selector-copy h1 {
-    font-size: 3rem;
   }
 
   .mode-card-grid,
