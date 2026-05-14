@@ -119,14 +119,18 @@ export function mount(root) {
     const selected = state.selectedType === 'location' && state.selectedId === location.id;
     const hovered = state.hoveredType === 'location' && state.hoveredId === location.id;
     const dimmed = state.selectedId && !selected && !isRelated(location, state);
+    const showLabel = selected || hovered || location.demandScore >= 86 || location.openRoles >= 10;
     const colour = statusColour(location.hiringDifficulty);
     const size = 7 + Math.min(12, location.openRoles / 4);
     return `
       <g class="region-button ${selected ? 'is-selected-svg' : ''}" data-location="${location.id}" tabindex="0" role="button" opacity="${dimmed ? 0.32 : 1}" aria-label="${escapeHTML(location.city)}, ${location.openRoles} open roles, ${location.hiringDifficulty} difficulty">
         <circle cx="${point.x}" cy="${point.y}" r="${size + (selected ? 16 : hovered ? 10 : 6)}" fill="${colour}" opacity="${selected ? 0.26 : 0.14}" />
         <circle cx="${point.x}" cy="${point.y}" r="${size}" fill="${colour}" stroke="${selected ? '#fff' : 'rgba(255,255,255,0.68)'}" stroke-width="${selected ? 3 : 1.4}" />
-        <text x="${point.x + 17}" y="${point.y - 10}" fill="#f8fafc" font-size="12" font-weight="800">${escapeHTML(location.city)}</text>
-        <text x="${point.x + 17}" y="${point.y + 8}" fill="#b8c1d6" font-size="11">${formatNumber(location.openRoles)} roles · ${location.hiringDifficulty}</text>
+        ${showLabel ? `
+          <rect x="${point.x + 14}" y="${point.y - 25}" width="118" height="39" rx="10" fill="rgba(4,18,27,0.72)" stroke="rgba(156,226,255,0.2)" />
+          <text x="${point.x + 24}" y="${point.y - 9}" fill="#f8fafc" font-size="12" font-weight="800">${escapeHTML(location.city)}</text>
+          <text x="${point.x + 24}" y="${point.y + 7}" fill="#c8d8e2" font-size="11">${formatNumber(location.openRoles)} roles · ${location.hiringDifficulty}</text>
+        ` : ''}
       </g>
     `;
   }

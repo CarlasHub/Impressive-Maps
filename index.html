@@ -10,13 +10,42 @@
     <main class="shell">
       <div class="hero-panel">
         <div class="control-card" aria-label="Map controls">
-          <label for="experienceSelect">Choose map experience</label>
-          <select id="experienceSelect">
-            <option value="globe">Immersive 3D globe</option>
-            <option value="vector">Vector command map</option>
-            <option value="atlas">Atlas dashboard map</option>
-            <option value="hologram">Holographic talent radar</option>
-          </select>
+          <div class="selector-copy">
+            <p class="eyebrow">Enterprise talent intelligence demo</p>
+            <h1>Recruitment map command centre</h1>
+            <p>Explore fake job demand, hiring risk, candidate routes, and regional talent hubs using local demo data only.</p>
+          </div>
+          <div class="selector-control">
+            <label for="experienceSelect">Choose map experience</label>
+            <select id="experienceSelect">
+              <option value="globe">Immersive 3D globe</option>
+              <option value="vector">Vector command map</option>
+              <option value="atlas">Atlas dashboard map</option>
+              <option value="hologram">Holographic talent radar</option>
+            </select>
+          </div>
+          <div class="mode-card-grid" aria-label="Map experience shortcuts">
+            <button type="button" class="mode-card is-active" data-experience-card="globe" aria-pressed="true">
+              <span>01</span>
+              <strong>3D globe</strong>
+              <small>Global demand and routes</small>
+            </button>
+            <button type="button" class="mode-card" data-experience-card="vector" aria-pressed="false">
+              <span>02</span>
+              <strong>Risk map</strong>
+              <small>Demand, supply, difficulty</small>
+            </button>
+            <button type="button" class="mode-card" data-experience-card="atlas" aria-pressed="false">
+              <span>03</span>
+              <strong>Hub atlas</strong>
+              <small>Networks and source hubs</small>
+            </button>
+            <button type="button" class="mode-card" data-experience-card="hologram" aria-pressed="false">
+              <span>04</span>
+              <strong>Flow radar</strong>
+              <small>Animated candidate movement</small>
+            </button>
+          </div>
           <div class="mini-stats" aria-label="Demo summary">
             <span><strong>20</strong> locations</span>
             <span><strong>4</strong> map modes</span>

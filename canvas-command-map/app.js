@@ -230,9 +230,11 @@ export function mount(root) {
       ctx.beginPath();
       ctx.arc(point.x, point.y, 7, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = selected || hovered ? '900 13px Inter, sans-serif' : '800 11px Inter, sans-serif';
-      ctx.fillText(`${location.city} ${mode === 'supply' ? location.supplyScore : mode === 'risk' ? location.demandScore : location.openRoles}`, point.x + 13, point.y - 12);
+      if (selected || hovered || location.demandScore >= 86 || location.openRoles >= 10) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = selected || hovered ? '900 13px Inter, sans-serif' : '800 11px Inter, sans-serif';
+        ctx.fillText(`${location.city} ${mode === 'supply' ? location.supplyScore : mode === 'risk' ? location.demandScore : location.openRoles}`, point.x + 13, point.y - 12);
+      }
       ctx.restore();
     });
   }

@@ -27,6 +27,32 @@ import {
 } from './map-utils.js';
 
 const salarySteps = [0, 50000, 75000, 100000, 125000, 150000];
+const filterPresets = [
+  {
+    id: 'critical-demand',
+    label: 'Critical demand',
+    description: 'High urgency markets with the toughest hiring pressure.',
+    filters: { difficulty: 'Critical', urgency: 'Critical' }
+  },
+  {
+    id: 'remote-supply',
+    label: 'Remote supply',
+    description: 'Remote-friendly roles with broader candidate reach.',
+    filters: { remoteType: 'Remote' }
+  },
+  {
+    id: 'security-hotspots',
+    label: 'Security hotspots',
+    description: 'Cybersecurity jobs and related market pressure.',
+    filters: { category: 'Cybersecurity' }
+  },
+  {
+    id: 'support-ops',
+    label: 'Support and ops',
+    description: 'Operational hiring lanes with scalable supply.',
+    filters: { category: 'Operations' }
+  }
+];
 
 function optionList(values, selected, allLabel = 'All') {
   return [`<option value="all">${allLabel}</option>`]
@@ -173,7 +199,9 @@ export function createMapExperience(root, config) {
     periodId: timelinePeriods[0].id,
     paused: reduceMotion,
     reduceMotion,
-    timelinePlaying: false
+    timelinePlaying: false,
+    compareA: null,
+    compareB: null
   };
   let currentData = null;
   let cleanup = null;
@@ -248,6 +276,7 @@ export function createMapExperience(root, config) {
         <button type="button" class="pill-button" data-action="play-timeline" aria-pressed="false">Play timeline</button>
         <p class="timeline-summary"></p>
       </div>
+      <section class="decision-grid" aria-label="Decision support tools"></section>
       <div class="experience-grid">
         <div class="stage ${escapeHTML(config.stageClass || '')}">
           <div class="toolbar">
@@ -265,7 +294,10 @@ export function createMapExperience(root, config) {
             <p class="eyebrow">Accessible data table</p>
             <h3>Visible job locations</h3>
           </div>
-          <p>Map visuals are supported by this keyboard-accessible table.</p>
+          <div class="data-section-actions">
+            <p>Map visuals are supported by this keyboard-accessible table.</p>
+            <button type="button" class="pill-button" data-action="export-shortlist">Export current shortlist</button>
+          </div>
         </div>
         <div class="table-wrap"></div>
       </section>
@@ -278,6 +310,7 @@ export function createMapExperience(root, config) {
     filters: root.querySelector('.filter-panel'),
     timeline: root.querySelector('[data-action="timeline"]'),
     timelineSummary: root.querySelector('.timeline-summary'),
+    decisions: root.querySelector('.decision-grid'),
     stage: root.querySelector('.stage'),
     tooltip: root.querySelector('.tooltip'),
     panel: root.querySelector('.side-panel'),
@@ -345,6 +378,7 @@ export function createMapExperience(root, config) {
     }
     renderSummary(refs.summary, getSummary(currentData));
     renderTimeline(refs, state, currentData);
+    renderDecisionTools(refs.decisions, currentData, state);
     renderPanel(refs.panel, currentData, state, selectedItemFromState(currentData, state), config);
     renderTable(refs.table, currentData, state, api);
     updateFilterValues(refs.filters, state.filters);
@@ -354,6 +388,8 @@ export function createMapExperience(root, config) {
     const playButton = root.querySelector('[data-action="play-timeline"]');
     playButton.textContent = state.timelinePlaying ? 'Pause timeline' : 'Play timeline';
     playButton.setAttribute('aria-pressed', String(state.timelinePlaying));
+    bindDecisionTools(refs.decisions, currentData, state, api);
+    bindDataActions(root, currentData, state, config);
     if (config.renderMap) config.renderMap(refs, currentData, state, api);
   }
 
@@ -398,6 +434,8 @@ export function createMapExperience(root, config) {
       stateForControls.filters = getDefaultFilters();
       stateForControls.selectedId = null;
       stateForControls.selectedType = null;
+      stateForControls.compareA = null;
+      stateForControls.compareB = null;
       update();
     });
     container.querySelector('[data-action="reset-camera"]').addEventListener('click', () => {
@@ -463,6 +501,198 @@ function renderTimeline(refs, state, data) {
   const index = timelinePeriods.findIndex(period => period.id === state.periodId);
   refs.timeline.value = String(Math.max(0, index));
   refs.timelineSummary.textContent = `${data.period.label}: ${data.period.summary}`;
+}
+
+function renderDecisionTools(container, data, state) {
+  const ranked = getRankedMarkets(data);
+  const riskQueue = getRiskQueue(data);
+  const recommendations = getRecommendedActions(data);
+  const locationOptions = data.visibleLocations
+    .map(location => `<option value="${location.id}">${escapeHTML(location.city)}, ${escapeHTML(location.country)}</option>`)
+    .join('');
+  const compareA = data.visibleLocations.find(location => location.id === state.compareA) || data.visibleLocations[0] || null;
+  const compareB = data.visibleLocations.find(location => location.id === state.compareB) || data.visibleLocations[1] || data.visibleLocations[0] || null;
+  if (compareA) state.compareA = compareA.id;
+  if (compareB) state.compareB = compareB.id;
+
+  container.innerHTML = `
+    <article class="decision-card decision-card-wide">
+      <div class="decision-card-header">
+        <div>
+          <p class="eyebrow">Saved views</p>
+          <h3>Filter presets</h3>
+        </div>
+        <span class="decision-note">Local demo presets</span>
+      </div>
+      <div class="preset-grid">
+        ${filterPresets.map(preset => `
+          <button type="button" class="preset-button" data-preset="${preset.id}">
+            <strong>${escapeHTML(preset.label)}</strong>
+            <span>${escapeHTML(preset.description)}</span>
+          </button>
+        `).join('')}
+      </div>
+    </article>
+
+    <article class="decision-card">
+      <div class="decision-card-header">
+        <div>
+          <p class="eyebrow">Compare</p>
+          <h3>Two-market view</h3>
+        </div>
+      </div>
+      ${data.visibleLocations.length ? `
+        <div class="compare-controls">
+          <label>Market A<select data-compare="a">${locationOptions}</select></label>
+          <label>Market B<select data-compare="b">${locationOptions}</select></label>
+        </div>
+        <div class="compare-grid">
+          ${compareA ? compareMarket(compareA) : ''}
+          ${compareB ? compareMarket(compareB) : ''}
+        </div>
+      ` : '<p>No markets match the active filters.</p>'}
+    </article>
+
+    <article class="decision-card">
+      <div class="decision-card-header">
+        <div>
+          <p class="eyebrow">Recommended actions</p>
+          <h3>Next best moves</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        ${recommendations.length ? recommendations.map(action => `
+          <button type="button" class="action-card" data-location-action="${action.location.id}">
+            <strong>${escapeHTML(action.title)}</strong>
+            <span>${escapeHTML(action.reason)}</span>
+          </button>
+        `).join('') : '<p>No action cards match the active filters.</p>'}
+      </div>
+    </article>
+
+    <article class="decision-card">
+      <div class="decision-card-header">
+        <div>
+          <p class="eyebrow">Top hiring risks</p>
+          <h3>Risk queue</h3>
+        </div>
+      </div>
+      <div class="ranking-list">
+        ${riskQueue.length ? riskQueue.map((location, index) => rankingRow(location, index, 'risk')).join('') : '<p>No risk queue items match the active filters.</p>'}
+      </div>
+    </article>
+
+    <article class="decision-card decision-card-wide">
+      <div class="decision-card-header">
+        <div>
+          <p class="eyebrow">Market ranking</p>
+          <h3>Visible market leaderboard</h3>
+        </div>
+        <span class="decision-note">Demand, roles, supply gap</span>
+      </div>
+      <div class="ranking-list ranking-list-horizontal">
+        ${ranked.length ? ranked.slice(0, 6).map((location, index) => rankingRow(location, index, 'market')).join('') : '<p>No ranked markets match the active filters.</p>'}
+      </div>
+    </article>
+  `;
+
+  container.querySelector('[data-compare="a"]')?.setAttribute('value', state.compareA || '');
+  container.querySelector('[data-compare="b"]')?.setAttribute('value', state.compareB || '');
+  const selectA = container.querySelector('[data-compare="a"]');
+  const selectB = container.querySelector('[data-compare="b"]');
+  if (selectA && state.compareA) selectA.value = state.compareA;
+  if (selectB && state.compareB) selectB.value = state.compareB;
+}
+
+function bindDecisionTools(container, data, state, api) {
+  container.querySelectorAll('[data-preset]').forEach(button => {
+    button.addEventListener('click', () => {
+      const preset = filterPresets.find(item => item.id === button.dataset.preset);
+      if (!preset) return;
+      state.filters = { ...getDefaultFilters(), ...preset.filters };
+      state.selectedId = null;
+      state.selectedType = null;
+      state.compareA = null;
+      state.compareB = null;
+      api.update();
+    });
+  });
+  container.querySelectorAll('[data-compare]').forEach(select => {
+    select.addEventListener('change', () => {
+      if (select.dataset.compare === 'a') state.compareA = select.value;
+      else state.compareB = select.value;
+      api.update();
+    });
+  });
+  container.querySelectorAll('[data-location-action]').forEach(button => {
+    button.addEventListener('click', () => api.selectItem('location', button.dataset.locationAction));
+  });
+}
+
+function bindDataActions(root, data, state, config) {
+  const button = root.querySelector('[data-action="export-shortlist"]');
+  if (button) button.onclick = () => exportShortlist(config, data, state);
+}
+
+function compareMarket(location) {
+  const supplyGap = Math.max(0, location.demandScore - location.supplyScore);
+  return `
+    <div class="compare-market">
+      <strong>${escapeHTML(location.city)}</strong>
+      <span>${escapeHTML(location.country)}</span>
+      <dl>
+        <div><dt>Demand</dt><dd>${location.demandScore}</dd></div>
+        <div><dt>Supply gap</dt><dd>${supplyGap}</dd></div>
+        <div><dt>Open roles</dt><dd>${formatNumber(location.openRoles)}</dd></div>
+      </dl>
+    </div>
+  `;
+}
+
+function getRankedMarkets(data) {
+  return [...data.visibleLocations].sort((a, b) => {
+    const scoreA = a.demandScore * 1.4 + a.openRoles * 1.2 + Math.max(0, a.demandScore - a.supplyScore);
+    const scoreB = b.demandScore * 1.4 + b.openRoles * 1.2 + Math.max(0, b.demandScore - b.supplyScore);
+    return scoreB - scoreA;
+  });
+}
+
+function getRiskQueue(data) {
+  const difficultyRank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+  return [...data.visibleLocations]
+    .sort((a, b) => {
+      const pressureA = (difficultyRank[a.hiringDifficulty] || 0) * 30 + Math.max(0, a.demandScore - a.supplyScore) + a.openRoles;
+      const pressureB = (difficultyRank[b.hiringDifficulty] || 0) * 30 + Math.max(0, b.demandScore - b.supplyScore) + b.openRoles;
+      return pressureB - pressureA;
+    })
+    .slice(0, 5);
+}
+
+function getRecommendedActions(data) {
+  return getRiskQueue(data).slice(0, 3).map(location => {
+    const supplyGap = Math.max(0, location.demandScore - location.supplyScore);
+    const title = location.hiringDifficulty === 'Critical'
+      ? `Prioritise ${location.city}`
+      : `Improve ${location.city} funnel`;
+    const reason = supplyGap > 25
+      ? `${supplyGap}-point supply gap with ${formatNumber(location.openRoles)} open roles.`
+      : `${formatNumber(location.openRoles)} open roles and ${location.trend} market movement.`;
+    return { location, title, reason };
+  });
+}
+
+function rankingRow(location, index, type) {
+  const supplyGap = Math.max(0, location.demandScore - location.supplyScore);
+  return `
+    <button type="button" class="ranking-row" data-location-action="${location.id}">
+      <span class="rank-number">${index + 1}</span>
+      <span class="rank-copy">
+        <strong>${escapeHTML(location.city)}</strong>
+        <small>${escapeHTML(location.topCategory)} · ${type === 'risk' ? `${supplyGap} supply gap` : `${location.demandScore} demand`}</small>
+      </span>
+      <span class="rank-metric">${type === 'risk' ? escapeHTML(location.hiringDifficulty) : formatNumber(location.openRoles)}</span>
+    </button>
+  `;
 }
 
 function renderPanel(panel, data, state, selected, config) {
@@ -719,6 +949,40 @@ function exportReport(config, data, state) {
   const link = document.createElement('a');
   link.href = url;
   link.download = `recruitment-map-report-${config.modeId}-${Date.now()}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportShortlist(config, data, state) {
+  const shortlist = {
+    mode: config.title,
+    activeFilters: state.filters,
+    visibleLocationCount: data.visibleLocations.length,
+    locations: data.visibleLocations.map(location => ({
+      id: location.id,
+      city: location.city,
+      country: location.country,
+      topCategory: location.topCategory,
+      openRoles: location.openRoles,
+      applicants: location.applicants,
+      demandScore: location.demandScore,
+      supplyScore: location.supplyScore,
+      hiringDifficulty: location.hiringDifficulty,
+      urgency: location.urgency,
+      trend: location.trend,
+      status: location.status,
+      insight: location.insight
+    })),
+    timestamp: new Date().toISOString(),
+    disclaimer: 'Sample shortlist generated from local fake demo data. It is not production data and should not be used for real hiring decisions.'
+  };
+  const blob = new Blob([JSON.stringify(shortlist, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `recruitment-shortlist-${config.modeId}-${Date.now()}.json`;
   document.body.append(link);
   link.click();
   link.remove();

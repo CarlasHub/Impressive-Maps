@@ -8,10 +8,17 @@ const modules = {
 let destroyCurrent = null;
 const root = document.querySelector('#mapRoot');
 const select = document.querySelector('#experienceSelect');
+const modeCards = document.querySelectorAll('[data-experience-card]');
 
 async function loadExperience(name) {
   if (destroyCurrent) destroyCurrent();
   destroyCurrent = null;
+  select.value = name;
+  modeCards.forEach(card => {
+    const active = card.dataset.experienceCard === name;
+    card.classList.toggle('is-active', active);
+    card.setAttribute('aria-pressed', String(active));
+  });
   root.innerHTML = '<div class="loading-card" role="status">Loading map experience...</div>';
   try {
     const module = await modules[name]();
@@ -29,4 +36,7 @@ async function loadExperience(name) {
 }
 
 select.addEventListener('change', event => loadExperience(event.target.value));
+modeCards.forEach(card => {
+  card.addEventListener('click', () => loadExperience(card.dataset.experienceCard));
+});
 loadExperience(select.value);
