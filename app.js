@@ -1,8 +1,22 @@
+const advancedModule = exportName => import('./advanced-map-options/app.js').then(module => ({ mount: module[exportName] }));
+
 const modules = {
   globe: () => import('./globe-three/app.js'),
   vector: () => import('./d3-vector-map/app.js'),
   atlas: () => import('./maplibre-style/app.js'),
-  hologram: () => import('./canvas-command-map/app.js')
+  hologram: () => import('./canvas-command-map/app.js'),
+  bubble: () => advancedModule('mountBubble'),
+  choropleth: () => advancedModule('mountChoropleth'),
+  hexbin: () => advancedModule('mountHexbin'),
+  sankey: () => advancedModule('mountSankey'),
+  timelapse: () => advancedModule('mountTimelapse'),
+  comparison: () => advancedModule('mountComparison'),
+  riskCommand: () => advancedModule('mountRiskCommand'),
+  hubSpoke: () => advancedModule('mountHubSpoke'),
+  smallMultiples: () => advancedModule('mountSmallMultiples'),
+  salary: () => advancedModule('mountSalary'),
+  remote: () => advancedModule('mountRemote'),
+  funnel: () => advancedModule('mountFunnel')
 };
 
 let destroyCurrent = null;
@@ -21,6 +35,7 @@ async function loadExperience(name) {
   });
   root.innerHTML = '<div class="loading-card" role="status">Loading map experience...</div>';
   try {
+    if (!modules[name]) throw new Error(`Unknown map experience: ${name}`);
     const module = await modules[name]();
     destroyCurrent = module.mount(root) || null;
   } catch (error) {

@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 5173",
-    "check": "node --check app.js && node --check shared/data.js && node --check shared/map-utils.js && node --check shared/experience-ui.js && node --check globe-three/app.js && node --check d3-vector-map/app.js && node --check maplibre-style/app.js && node --check canvas-command-map/app.js"
+    "check": "node --check app.js && node --check shared/data.js && node --check shared/map-utils.js && node --check shared/experience-ui.js && node --check globe-three/app.js && node --check d3-vector-map/app.js && node --check maplibre-style/app.js && node --check canvas-command-map/app.js && node --check advanced-map-options/app.js"
   }
 }
