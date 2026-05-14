@@ -288,21 +288,21 @@ export function createMapExperience(root, config) {
           </div>
           <aside class="side-panel" aria-live="polite"></aside>
           <section class="decision-grid" aria-label="Decision support tools"></section>
-          <section class="data-section" aria-label="Visible location data">
-            <div class="data-section-header">
-              <div>
-                <p class="eyebrow">Accessible data table</p>
-                <h3>Visible job locations</h3>
-              </div>
-              <div class="data-section-actions">
-                <p>Map visuals are supported by this keyboard-accessible table.</p>
-                <button type="button" class="pill-button" data-action="export-shortlist">Export current shortlist</button>
-              </div>
-            </div>
-            <div class="table-wrap"></div>
-          </section>
         </aside>
       </div>
+      <section class="data-section" aria-label="Visible location data">
+        <div class="data-section-header">
+          <div>
+            <p class="eyebrow">Accessible data table</p>
+            <h3>Visible job locations</h3>
+          </div>
+          <div class="data-section-actions">
+            <p>Map visuals are supported by this keyboard-accessible table.</p>
+            <button type="button" class="pill-button" data-action="export-shortlist">Export current shortlist</button>
+          </div>
+        </div>
+        <div class="table-wrap"></div>
+      </section>
     </div>
   `;
 

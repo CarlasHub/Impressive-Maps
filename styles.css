@@ -912,29 +912,35 @@ input[type="range"] {
 
 .data-section {
   min-width: 0;
+  margin-top: 18px;
   padding: 15px;
   border-radius: var(--radius);
 }
 
 .data-section-header {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
   margin-bottom: 12px;
 }
 
 .data-section-actions {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
 }
 
 .data-section-actions p {
+  max-width: 520px;
   margin: 0;
 }
 
 .table-wrap {
   width: 100%;
   min-width: 0;
-  max-height: 420px;
+  max-height: 520px;
   overflow: auto;
   border: 1px solid rgba(42, 80, 180, 0.13);
   border-radius: var(--radius);
@@ -943,7 +949,7 @@ input[type="range"] {
 
 .data-table {
   width: 100%;
-  min-width: 760px;
+  min-width: 980px;
   table-layout: fixed;
   border-collapse: collapse;
   background: rgba(255, 255, 255, 0.72);
