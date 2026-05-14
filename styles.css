@@ -273,30 +273,6 @@ input[type="range"] {
   color: #ffffff;
 }
 
-.mini-stats {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.mini-stats span {
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.54);
-  box-shadow: 0 10px 26px rgba(70, 94, 137, 0.08);
-}
-
-.mini-stats strong {
-  display: block;
-  color: var(--text);
-  font-size: 1.32rem;
-}
-
 .experience-frame {
   position: relative;
   min-height: 790px;
@@ -1037,7 +1013,6 @@ input[type="range"] {
   }
 
   .mode-card-grid,
-  .mini-stats,
   .summary-grid,
   .filter-panel,
   .decision-grid,
