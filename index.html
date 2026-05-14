@@ -15,12 +15,12 @@
             <select id="experienceSelect">
               <option value="globe">Immersive 3D globe</option>
               <option value="vector">Vector command map</option>
-              <option value="atlas">Atlas dashboard map</option>
+              <option value="atlas" selected>Atlas dashboard map</option>
               <option value="hologram">Holographic talent radar</option>
             </select>
           </div>
           <div class="mode-card-grid" aria-label="Map experience shortcuts">
-            <button type="button" class="mode-card is-active" data-experience-card="globe" aria-pressed="true">
+            <button type="button" class="mode-card" data-experience-card="globe" aria-pressed="false">
               <span>01</span>
               <strong>3D globe</strong>
               <small>Global demand and routes</small>
@@ -30,7 +30,7 @@
               <strong>Risk map</strong>
               <small>Demand, supply, difficulty</small>
             </button>
-            <button type="button" class="mode-card" data-experience-card="atlas" aria-pressed="false">
+            <button type="button" class="mode-card is-active" data-experience-card="atlas" aria-pressed="true">
               <span>03</span>
               <strong>Hub atlas</strong>
               <small>Networks and source hubs</small>
